@@ -98,7 +98,7 @@ export function AuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
@@ -106,19 +106,19 @@ export function AuthModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="paper-surface relative grid w-full max-w-3xl overflow-hidden rounded-3xl border border-gold/40 shadow-elevated md:grid-cols-[285px_1fr]">
+      <div className="paper-surface relative my-auto grid w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-gold/40 shadow-elevated sm:rounded-3xl md:max-h-none md:grid-cols-[285px_1fr] md:overflow-hidden">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute left-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-parchment-border bg-parchment-card/90 text-ink-muted transition-colors hover:bg-parchment-active hover:text-ink"
+          className="absolute left-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-parchment-border bg-parchment-card/95 text-ink-muted transition-colors hover:bg-parchment-active hover:text-ink sm:left-4 sm:top-4 sm:h-9 sm:w-9"
           aria-label="إغلاق"
         >
           <X className="h-4 w-4" />
         </button>
 
         {/* Decorative Scholarly Panel */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#2B2620] via-[#3A3724] to-[#4F4E2F] p-6 text-parchment-card">
+        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#2B2620] via-[#3A3724] to-[#4F4E2F] p-4 pl-12 text-parchment-card sm:p-6 md:pl-6">
           {/* Subtle Gold Geometric Ornament */}
           <svg
             viewBox="0 0 200 200"
@@ -134,7 +134,7 @@ export function AuthModal({
             />
           </svg>
 
-          <div className="relative space-y-4">
+          <div className="relative space-y-2.5 sm:space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[11px] font-bold text-[#E6C775]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>حساب الباحث العلمي</span>
@@ -143,17 +143,17 @@ export function AuthModal({
             <div>
               <h2
                 id="auth-modal-title"
-                className="text-xl font-bold leading-snug text-[#FAF7F0]"
+                className="text-base font-bold leading-snug text-[#FAF7F0] sm:text-xl"
               >
                 احفظ أبحاثك ومصادرك بأمان سحابي دائم
               </h2>
-              <p className="mt-2 font-quran text-sm leading-loose text-[#E6C775]/95">
+              <p className="mt-1.5 font-quran text-xs leading-loose text-[#E6C775]/95 sm:mt-2 sm:text-sm">
                 ﴿ يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَٰتٍ ﴾
               </p>
             </div>
           </div>
 
-          <ul className="relative mt-6 space-y-3 border-t border-white/15 pt-5 text-xs text-parchment-deep/95">
+          <ul className="relative mt-6 hidden space-y-3 border-t border-white/15 pt-5 text-xs text-parchment-deep/95 md:block">
             <li className="flex items-start gap-2.5">
               <Cloud className="mt-0.5 h-4 w-4 shrink-0 text-[#E6C775]" />
               <span>مزامنة تلقائية لجميع مسوداتك وأبحاثك عبر Supabase.</span>
@@ -170,7 +170,7 @@ export function AuthModal({
         </div>
 
         {/* Form Panel */}
-        <div className="p-6 sm:p-8">
+        <div className="p-4 pb-6 sm:p-8">
           {/* Segmented Mode Tabs */}
           <div className="mb-6 flex items-center gap-1 rounded-2xl border border-parchment-border bg-parchment-deep p-1">
             <button

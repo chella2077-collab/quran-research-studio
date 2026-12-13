@@ -106,7 +106,7 @@ export function AccountModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="account-modal-title"
@@ -114,9 +114,9 @@ export function AccountModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="paper-surface relative w-full max-w-lg overflow-hidden rounded-3xl border border-gold/40 shadow-elevated">
+      <div className="paper-surface relative my-auto w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl border border-gold/40 shadow-elevated sm:rounded-3xl">
         {/* Top Scholarly Banner */}
-        <div className="relative bg-gradient-to-l from-[#2B2620] via-[#3A3724] to-[#4F4E2F] px-6 py-5 text-parchment-card">
+        <div className="relative bg-gradient-to-l from-[#2B2620] via-[#3A3724] to-[#4F4E2F] px-5 py-4 pl-12 text-parchment-card sm:px-6 sm:py-5">
           <button
             type="button"
             onClick={onClose}

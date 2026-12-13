@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { TextSelection } from '@tiptap/pm/state';
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
-import { Check, Copy, ScrollText, Sparkles, Trash2 } from 'lucide-react';
+import { Check, Copy, Link2, ScrollText, Sparkles, Trash2 } from 'lucide-react';
 import type { CitationStyle } from '@/types';
 
 export function CitationNodeView({
@@ -10,6 +11,8 @@ export function CitationNodeView({
   selected,
   updateAttributes,
   deleteNode,
+  editor,
+  getPos,
 }: NodeViewProps) {
   const [copied, setCopied] = useState(false);
 
@@ -37,6 +40,37 @@ export function CitationNodeView({
     }
   };
 
+  const handleConnectInline = () => {
+    const pos = typeof getPos === 'function' ? getPos() : null;
+    if (pos === null || pos === undefined || !editor) return;
+
+    const tr = editor.state.tr;
+    tr.delete(pos, pos + node.nodeSize);
+
+    const $before = tr.doc.resolve(pos);
+    const prevNode = $before.nodeBefore;
+
+    if (prevNode && prevNode.isTextblock) {
+      const needsSpace =
+        prevNode.textContent.length > 0 && !/\s$/.test(prevNode.textContent);
+      const insertText = (needsSpace ? ' ' : '') + formattedCopy;
+      const insertPos = pos - 1;
+      tr.insertText(insertText, insertPos);
+      tr.setSelection(
+        TextSelection.create(tr.doc, insertPos + insertText.length)
+      );
+    } else {
+      const pNode = editor.state.schema.nodes.paragraph.create(
+        null,
+        editor.state.schema.text(formattedCopy)
+      );
+      tr.insert(pos, pNode);
+    }
+
+    editor.view.dispatch(tr);
+    editor.commands.focus();
+  };
+
   return (
     <NodeViewWrapper
       className="group relative my-4 select-text"
@@ -46,7 +80,9 @@ export function CitationNodeView({
       <div
         contentEditable={false}
         className={`no-print mb-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-parchment-border bg-parchment-card px-2.5 py-1.5 text-xs shadow-sm transition-opacity ${
-          selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+          selected
+            ? 'opacity-100'
+            : 'opacity-100 sm:opacity-0 sm:group-hover:opacity-100'
         }`}
       >
         <div className="flex flex-wrap items-center gap-1">
@@ -90,6 +126,16 @@ export function CitationNodeView({
             }`}
           >
             نصي أكاديمي بسيط
+          </button>
+
+          <button
+            type="button"
+            onClick={handleConnectInline}
+            title="تحويل إلى نص قابل للتحرير ومتصل بالكتابة السابقة"
+            className="inline-flex items-center gap-1 rounded-lg border border-olive/30 bg-olive-soft/70 px-2 py-1 text-[11px] font-bold text-olive-dark transition-colors hover:bg-olive-soft"
+          >
+            <Link2 className="h-3 w-3" />
+            <span>متصل بما قبله</span>
           </button>
         </div>
 
