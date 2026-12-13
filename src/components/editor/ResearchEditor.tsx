@@ -11,6 +11,8 @@ import CharacterCount from '@tiptap/extension-character-count';
 import {
   Bold,
   BookOpen,
+  Cloud,
+  CloudOff,
   Download,
   FilePlus,
   FileText,
@@ -36,7 +38,7 @@ import {
 } from '@/components/editor/SlashCommandMenu';
 import { toArabicDigits } from '@/lib/arabic';
 import { exportAsDocx, exportAsMarkdown } from '@/lib/exportResearch';
-import type { ResearchDocument } from '@/types';
+import type { ResearchDocument, UserProfile } from '@/types';
 
 const STORAGE_KEY = 'qrs-research-docs-v1';
 
@@ -52,11 +54,17 @@ const DEFAULT_DOC: ResearchDocument = {
 interface ResearchEditorProps {
   pendingInsert: CitationAttributes | null;
   onConsumePendingInsert: () => void;
+  user: UserProfile | null;
+  onRequestAuth: () => void;
+  onDocsCountChange?: (count: number) => void;
 }
 
 export function ResearchEditor({
   pendingInsert,
   onConsumePendingInsert,
+  user,
+  onRequestAuth,
+  onDocsCountChange,
 }: ResearchEditorProps) {
   const [docs, setDocs] = useState<ResearchDocument[]>([DEFAULT_DOC]);
   const [activeDocId, setActiveDocId] = useState<string>(DEFAULT_DOC.id);
@@ -67,9 +75,37 @@ export function ResearchEditor({
   const [slashPos, setSlashPos] = useState({ top: 180, left: 120 });
   const [slashFromPos, setSlashFromPos] = useState<number | null>(null);
   const [exportingDocx, setExportingDocx] = useState(false);
-  const [lastSavedLabel, setLastSavedLabel] = useState('محفوظ تلقائياً');
+  const [syncState, setSyncState] = useState<'local' | 'syncing' | 'synced' | 'error'>('local');
 
   const isLoadingDocRef = useRef(false);
+  const docsRef = useRef<ResearchDocument[]>(docs);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    docsRef.current = docs;
+    onDocsCountChange?.(docs.length);
+  }, [docs, onDocsCountChange]);
+
+  const scheduleCloudSave = useCallback(
+    (doc: ResearchDocument) => {
+      if (!user) return;
+      setSyncState('syncing');
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = setTimeout(async () => {
+        try {
+          const res = await fetch('/api/research', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ document: doc }),
+          });
+          setSyncState(res.ok ? 'synced' : 'error');
+        } catch {
+          setSyncState('error');
+        }
+      }, 900);
+    },
+    [user]
+  );
 
   // Load documents from localStorage on mount
   useEffect(() => {
@@ -88,6 +124,50 @@ export function ResearchEditor({
       setHydrated(true);
     }
   }, []);
+
+  // Load & sync cloud documents when user signs in
+  useEffect(() => {
+    if (!hydrated) return;
+    if (!user) {
+      setSyncState('local');
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      setSyncState('syncing');
+      try {
+        const res = await fetch('/api/research');
+        if (!res.ok) throw new Error('failed');
+        const json = await res.json();
+        if (cancelled) return;
+        const cloudDocs = (json.documents ?? []) as ResearchDocument[];
+        if (cloudDocs.length > 0) {
+          setDocs(cloudDocs);
+          setActiveDocId(cloudDocs[0].id);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudDocs));
+          } catch {}
+          setSyncState('synced');
+        } else {
+          // Seed cloud with current local docs so nothing is lost
+          const localSeed = docsRef.current;
+          await fetch('/api/research', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ documents: localSeed }),
+          });
+          if (!cancelled) setSyncState('synced');
+        }
+      } catch {
+        if (!cancelled) setSyncState('error');
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, hydrated]);
 
   const activeDoc =
     docs.find((d) => d.id === activeDocId) ?? docs[0] ?? DEFAULT_DOC;
@@ -117,16 +197,22 @@ export function ResearchEditor({
       const html = ed.getHTML();
 
       setDocs((prev) => {
-        const updated = prev.map((d) =>
-          d.id === activeDocId
-            ? { ...d, contentHtml: html, updatedAt: Date.now() }
-            : d
-        );
+        const now = Date.now();
+        let changedDoc: ResearchDocument | null = null;
+        const updated = prev.map((d) => {
+          if (d.id === activeDocId) {
+            changedDoc = { ...d, contentHtml: html, updatedAt: now };
+            return changedDoc;
+          }
+          return d;
+        });
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-          setLastSavedLabel('تم الحفظ تلقائياً');
         } catch {
           // ignore
+        }
+        if (changedDoc) {
+          scheduleCloudSave(changedDoc);
         }
         return updated;
       });
@@ -188,6 +274,16 @@ export function ResearchEditor({
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {}
+    if (user) {
+      setSyncState('syncing');
+      fetch('/api/research', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ document: newDoc }),
+      })
+        .then((r) => setSyncState(r.ok ? 'synced' : 'error'))
+        .catch(() => setSyncState('error'));
+    }
   };
 
   const handleDeleteDoc = (id: string) => {
@@ -200,16 +296,32 @@ export function ResearchEditor({
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {}
+    if (user) {
+      setSyncState('syncing');
+      fetch(`/api/research?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      })
+        .then((r) => setSyncState(r.ok ? 'synced' : 'error'))
+        .catch(() => setSyncState('error'));
+    }
   };
 
   const handleRenameTitle = (title: string) => {
-    const next = docs.map((d) =>
-      d.id === activeDocId ? { ...d, title, updatedAt: Date.now() } : d
-    );
+    let renamed: ResearchDocument | null = null;
+    const next = docs.map((d) => {
+      if (d.id === activeDocId) {
+        renamed = { ...d, title, updatedAt: Date.now() };
+        return renamed;
+      }
+      return d;
+    });
     setDocs(next);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {}
+    if (renamed) {
+      scheduleCloudSave(renamed);
+    }
   };
 
   const openToolbarSlash = useCallback(
@@ -327,6 +439,17 @@ export function ResearchEditor({
           <div className="mb-1 font-bold text-ink">تلميح الإدراج السريع:</div>
           اكتب الرمز <kbd className="rounded bg-parchment-active px-1.5 py-0.5 font-mono text-ink">/</kbd> داخل النص لتنبثق قائمة إدراج الآيات والأحاديث الموثّقة بجانب المؤشر.
         </div>
+
+        {!user && (
+          <button
+            type="button"
+            onClick={onRequestAuth}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold-soft px-3 py-2 text-xs font-bold text-ink transition-colors hover:bg-parchment-active"
+          >
+            <Cloud className="h-3.5 w-3.5 text-gold" />
+            <span>سجّل الدخول لحفظ أبحاثك سحابياً</span>
+          </button>
+        )}
       </aside>
 
       {/* Main Editor Surface */}
@@ -503,8 +626,31 @@ export function ResearchEditor({
             <span>{toArabicDigits(charsCount)} حرف</span>
           </div>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-olive" />
-            <span>{lastSavedLabel}</span>
+            {user ? (
+              <>
+                <Cloud
+                  className={`h-3.5 w-3.5 ${
+                    syncState === 'error'
+                      ? 'text-rose-600'
+                      : syncState === 'syncing'
+                      ? 'animate-pulse text-gold'
+                      : 'text-olive'
+                  }`}
+                />
+                <span>
+                  {syncState === 'syncing'
+                    ? 'جاري المزامنة مع حسابك...'
+                    : syncState === 'error'
+                    ? 'تعذر الحفظ السحابي (محفوظ محلياً)'
+                    : 'محفوظ سحابياً في حسابك'}
+                </span>
+              </>
+            ) : (
+              <>
+                <CloudOff className="h-3.5 w-3.5 text-ink-subtle" />
+                <span>محفوظ محلياً في المتصفح</span>
+              </>
+            )}
           </span>
         </div>
       </div>

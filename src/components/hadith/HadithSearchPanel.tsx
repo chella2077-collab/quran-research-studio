@@ -25,10 +25,12 @@ import {
   HADITH_COLLECTIONS,
   type HadithGradeKind,
 } from '@/lib/api/hadithCatalog';
-import type { HadithMatchMode, HadithSearchResult } from '@/types';
+import type { HadithMatchMode, HadithSearchResult, UserProfile } from '@/types';
 
 interface HadithSearchPanelProps {
   onSendToEditor: (hadith: HadithSearchResult) => void;
+  user: UserProfile | null;
+  onBookmarksCountChange?: (count: number) => void;
 }
 
 interface SpeechRecognitionInstance {
@@ -60,7 +62,11 @@ const MATCH_MODES: { value: HadithMatchMode; label: string }[] = [
 const STORAGE_BOOKMARKS = 'qrs-hadith-bookmarks-v1';
 const STORAGE_RECENT = 'qrs-hadith-recent-v1';
 
-export function HadithSearchPanel({ onSendToEditor }: HadithSearchPanelProps) {
+export function HadithSearchPanel({
+  onSendToEditor,
+  user,
+  onBookmarksCountChange,
+}: HadithSearchPanelProps) {
   const [query, setQuery] = useState('');
   const [submittedQuery, setSubmittedQuery] = useState('');
   const [edition, setEdition] = useState<string>('all');
@@ -106,14 +112,72 @@ export function HadithSearchPanel({ onSendToEditor }: HadithSearchPanelProps) {
     }
   }, []);
 
-  const persistBookmarks = useCallback((next: HadithSearchResult[]) => {
-    setBookmarks(next);
-    try {
-      localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-  }, []);
+  const bookmarksRef = useRef<HadithSearchResult[]>(bookmarks);
+
+  useEffect(() => {
+    bookmarksRef.current = bookmarks;
+    onBookmarksCountChange?.(bookmarks.length);
+  }, [bookmarks, onBookmarksCountChange]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/bookmarks');
+        if (!res.ok) return;
+        const json = await res.json();
+        if (cancelled) return;
+        const cloud = (json.bookmarks ?? []) as HadithSearchResult[];
+        const local = bookmarksRef.current;
+        if (cloud.length > 0) {
+          const seen = new Set(cloud.map((b) => b.id));
+          const merged = [...cloud, ...local.filter((b) => !seen.has(b.id))];
+          setBookmarks(merged);
+          try {
+            localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(merged));
+          } catch {}
+          if (merged.length > cloud.length) {
+            await fetch('/api/bookmarks', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ bookmarks: merged }),
+            });
+          }
+        } else if (local.length > 0) {
+          await fetch('/api/bookmarks', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bookmarks: local }),
+          });
+        }
+      } catch {
+        // ignore network error
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id]);
+
+  const persistBookmarks = useCallback(
+    (next: HadithSearchResult[]) => {
+      setBookmarks(next);
+      try {
+        localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      if (user) {
+        fetch('/api/bookmarks', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ bookmarks: next }),
+        }).catch(() => {});
+      }
+    },
+    [user]
+  );
 
   const persistRecent = useCallback((term: string) => {
     setRecentSearches((prev) => {

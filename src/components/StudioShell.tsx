@@ -1,12 +1,22 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
-import { BookOpenText, CheckCircle2, PenLine, ScrollText } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  BookOpenText,
+  CheckCircle2,
+  Cloud,
+  LogIn,
+  PenLine,
+  ScrollText,
+  Sparkles,
+} from 'lucide-react';
 import { QuranSearchPanel } from '@/components/quran/QuranSearchPanel';
 import { TafsirGrid } from '@/components/quran/TafsirGrid';
 import { TafsirViewer } from '@/components/quran/TafsirViewer';
 import { HadithSearchPanel } from '@/components/hadith/HadithSearchPanel';
 import { ResearchEditor } from '@/components/editor/ResearchEditor';
+import { AuthModal } from '@/components/auth/AuthModal';
+import { AccountModal } from '@/components/auth/AccountModal';
 import type { CitationAttributes } from '@/components/editor/CitationNode';
 import { toArabicDigits } from '@/lib/arabic';
 import { findTafsirById } from '@/lib/api/tafsirCatalog';
@@ -15,6 +25,7 @@ import type {
   QuranAyahMatch,
   SurahMeta,
   TafsirBook,
+  UserProfile,
 } from '@/types';
 
 interface StudioShellProps {
@@ -37,6 +48,14 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
     useState<CitationAttributes | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [docsCount, setDocsCount] = useState(1);
+  const [bookmarksCount, setBookmarksCount] = useState(0);
+
   const viewerRef = useRef<HTMLDivElement>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -45,6 +64,38 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => setToast(null), 2600);
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/auth/me')
+      .then((r) => r.json())
+      .then((json) => {
+        if (!cancelled) {
+          setUser((json?.user as UserProfile) ?? null);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setAuthChecked(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleAuthSuccess = useCallback(
+    (signedInUser: UserProfile) => {
+      setUser(signedInUser);
+      showToast(`أهلاً بك، ${signedInUser.fullName} — تم تفعيل المزامنة السحابية`);
+    },
+    [showToast]
+  );
+
+  const handleLogout = useCallback(async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    setUser(null);
+    showToast('تم تسجيل الخروج بنجاح');
+  }, [showToast]);
 
   const handleSelectAyah = useCallback(async (surah: number, ayah: number) => {
     setLoadingAyah(true);
@@ -201,6 +252,53 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
               <span>محرر الأبحاث</span>
             </button>
           </nav>
+
+          {/* Account Controls */}
+          <div className="flex items-center gap-2">
+            {!authChecked ? (
+              <div className="h-9 w-28 animate-pulse rounded-xl bg-parchment-deep" />
+            ) : user ? (
+              <button
+                type="button"
+                onClick={() => setAccountModalOpen(true)}
+                className="inline-flex items-center gap-2.5 rounded-2xl border border-gold/45 bg-parchment-card px-3 py-1.5 text-right shadow-sm transition-all hover:border-gold hover:bg-gold-soft/50"
+                title="إدارة الحساب والأبحاث السحابية"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F4E2F] to-[#8C7032] text-xs font-bold text-parchment-card">
+                  {user.fullName.trim().slice(0, 1) || 'ب'}
+                </span>
+                <span className="hidden max-w-[130px] truncate text-xs font-bold text-ink sm:inline">
+                  {user.fullName}
+                </span>
+                <Cloud className="h-3.5 w-3.5 text-olive" />
+              </button>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthModalMode('login');
+                    setAuthModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-parchment-border bg-parchment-card px-3 py-2 text-xs font-bold text-ink transition-colors hover:bg-parchment-active"
+                >
+                  <LogIn className="h-3.5 w-3.5 text-olive" />
+                  <span>دخول</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthModalMode('register');
+                    setAuthModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#4F4E2F] to-[#8C7032] px-3.5 py-2 text-xs font-bold text-parchment-card shadow-sm transition-opacity hover:opacity-95"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#E6C775]" />
+                  <span>حساب جديد</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -233,7 +331,11 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
 
         {/* Section 2: Hadith Researcher */}
         <div className={activeTab === 'hadith' ? 'block' : 'hidden'}>
-          <HadithSearchPanel onSendToEditor={handleSendHadithToEditor} />
+          <HadithSearchPanel
+            onSendToEditor={handleSendHadithToEditor}
+            user={user}
+            onBookmarksCountChange={setBookmarksCount}
+          />
         </div>
 
         {/* Section 3: Smart Research Editor */}
@@ -241,6 +343,12 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
           <ResearchEditor
             pendingInsert={pendingInsert}
             onConsumePendingInsert={() => setPendingInsert(null)}
+            user={user}
+            onRequestAuth={() => {
+              setAuthModalMode('login');
+              setAuthModalOpen(true);
+            }}
+            onDocsCountChange={setDocsCount}
           />
         </div>
       </main>
@@ -255,6 +363,27 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
           <span>AlQuran.cloud · Tafsir API · Hadith API</span>
         </div>
       </footer>
+
+      {/* Auth & Account Modals */}
+      <AuthModal
+        open={authModalOpen}
+        initialMode={authModalMode}
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={handleAuthSuccess}
+      />
+
+      <AccountModal
+        open={accountModalOpen}
+        user={user}
+        docsCount={docsCount}
+        bookmarksCount={bookmarksCount}
+        onClose={() => setAccountModalOpen(false)}
+        onUpdateUser={(updated) => {
+          setUser(updated);
+          showToast('تم تحديث معلومات الحساب');
+        }}
+        onLogout={handleLogout}
+      />
 
       {/* Toast Notification */}
       {toast && (

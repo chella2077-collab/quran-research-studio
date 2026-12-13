@@ -70,3 +70,11 @@ export interface ResearchDocument {
   updatedAt: number;
   createdAt: number;
 }
+
+export interface UserProfile {
+  id: string;
+  email: string;
+  fullName: string;
+  specialty: string;
+  createdAt?: string;
+}
