@@ -1,0 +1,226 @@
+'use client';
+
+import { useCallback, useRef, useState } from 'react';
+import { BookOpenText, CheckCircle2, PenLine } from 'lucide-react';
+import { QuranSearchPanel } from '@/components/quran/QuranSearchPanel';
+import { TafsirGrid } from '@/components/quran/TafsirGrid';
+import { TafsirViewer } from '@/components/quran/TafsirViewer';
+import { ResearchEditor } from '@/components/editor/ResearchEditor';
+import type { CitationAttributes } from '@/components/editor/CitationNode';
+import { toArabicDigits } from '@/lib/arabic';
+import { findTafsirById } from '@/lib/api/tafsirCatalog';
+import type { QuranAyahMatch, SurahMeta, TafsirBook } from '@/types';
+
+interface StudioShellProps {
+  surahs: SurahMeta[];
+  initialAyah: QuranAyahMatch;
+}
+
+export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
+  const [activeTab, setActiveTab] = useState<'researcher' | 'editor'>(
+    'researcher'
+  );
+  const [selectedAyah, setSelectedAyah] = useState<QuranAyahMatch>(initialAyah);
+  const [loadingAyah, setLoadingAyah] = useState(false);
+
+  const [selectedTafsir, setSelectedTafsir] = useState<TafsirBook>(
+    () => findTafsirById('ibn-kathir')!
+  );
+
+  const [pendingInsert, setPendingInsert] =
+    useState<CitationAttributes | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const viewerRef = useRef<HTMLDivElement>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), 2600);
+  }, []);
+
+  const handleSelectAyah = useCallback(async (surah: number, ayah: number) => {
+    setLoadingAyah(true);
+    try {
+      const res = await fetch(`/api/quran/ayah?surah=${surah}&ayah=${ayah}`);
+      const json = await res.json();
+      if (res.ok && json?.ayahs?.[0]) {
+        setSelectedAyah(json.ayahs[0] as QuranAyahMatch);
+      }
+    } catch {
+      // keep previous ayah if network fails
+    } finally {
+      setLoadingAyah(false);
+    }
+  }, []);
+
+  const handleSelectTafsir = useCallback((book: TafsirBook) => {
+    setSelectedTafsir(book);
+    setTimeout(() => {
+      viewerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
+  }, []);
+
+  const handleSendAyahToEditor = useCallback(
+    (ayah: QuranAyahMatch) => {
+      setPendingInsert({
+        kind: 'quran',
+        style: 'uthmani',
+        text: ayah.uthmaniText,
+        surahName: ayah.surahName,
+        ayahRange: toArabicDigits(ayah.ayahNumber),
+        rawi: '',
+        source: '',
+        grade: '',
+      });
+      setActiveTab('editor');
+      showToast('تم إرسال الآية بالرسم العثماني إلى محرر الأبحاث');
+    },
+    [showToast]
+  );
+
+  const handleInsertTafsirExcerpt = useCallback(
+    (excerpt: string, sourceLabel: string) => {
+      setPendingInsert({
+        kind: 'hadith',
+        style: 'academic',
+        text: excerpt,
+        surahName: '',
+        ayahRange: '',
+        rawi: 'نص التفسير',
+        source: sourceLabel,
+        grade: 'مقتبس من مصدر التفسير',
+      });
+      setActiveTab('editor');
+      showToast('تم إدراج التفسير في محرر الأبحاث');
+    },
+    [showToast]
+  );
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      {/* Top Navigation Bar */}
+      <header className="no-print sticky top-0 z-30 border-b border-parchment-border bg-parchment/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          {/* Brand */}
+          <div className="flex items-center gap-3">
+            <span
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-parchment-card text-gold shadow-sm"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
+                <path
+                  d="M16 4L26 14L16 24L6 14Z"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                />
+                <path
+                  d="M16 9L26 19L16 29L6 19Z"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  opacity="0.6"
+                />
+              </svg>
+            </span>
+            <div>
+              <h1 className="text-base font-bold leading-tight text-ink sm:text-lg">
+                الباحث القرآني ومحرر الأبحاث
+              </h1>
+              <p className="text-[11px] text-ink-muted">
+                القرآن الكريم · التفاسير المصنّفة · الاستدلال الموثّق
+              </p>
+            </div>
+          </div>
+
+          {/* Primary Tab Switcher */}
+          <nav
+            aria-label="الأقسام الرئيسية"
+            className="flex w-full items-center gap-1 rounded-2xl border border-parchment-border bg-parchment-deep p-1 sm:w-auto"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveTab('researcher')}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+                activeTab === 'researcher'
+                  ? 'bg-parchment-card text-ink shadow-sm'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <BookOpenText className="h-4 w-4 text-gold" />
+              <span>الباحث والتفسير</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('editor')}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+                activeTab === 'editor'
+                  ? 'bg-parchment-card text-ink shadow-sm'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <PenLine className="h-4 w-4 text-olive" />
+              <span>محرر الأبحاث</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        {/* Section 1: Quran Researcher & Tafsir Grid */}
+        <div className={activeTab === 'researcher' ? 'block space-y-6' : 'hidden'}>
+          <QuranSearchPanel
+            surahs={surahs}
+            selectedAyah={selectedAyah}
+            onSelectAyah={handleSelectAyah}
+            onSendToEditor={handleSendAyahToEditor}
+            loadingAyah={loadingAyah}
+          />
+
+          <div ref={viewerRef}>
+            <TafsirViewer
+              selectedAyah={selectedAyah}
+              selectedBook={selectedTafsir}
+              onSelectBook={handleSelectTafsir}
+              onInsertTafsirExcerpt={handleInsertTafsirExcerpt}
+            />
+          </div>
+
+          <TafsirGrid
+            selectedTafsirId={selectedTafsir.id}
+            onSelectTafsir={handleSelectTafsir}
+          />
+        </div>
+
+        {/* Section 2: Smart Research Editor */}
+        <div className={activeTab === 'editor' ? 'block' : 'hidden'}>
+          <ResearchEditor
+            pendingInsert={pendingInsert}
+            onConsumePendingInsert={() => setPendingInsert(null)}
+          />
+        </div>
+      </main>
+
+      {/* Minimal Scholarly Footer */}
+      <footer className="no-print border-t border-parchment-border bg-parchment-deep/60 py-4">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-ink-muted sm:flex-row sm:px-6">
+          <span>
+            جميع نصوص القرآن الكريم والأحاديث تُجلب من مصادرها الرقمية الموثّقة
+            دون أي توليد آلي.
+          </span>
+          <span>AlQuran.cloud · Tafsir API · Hadith API</span>
+        </div>
+      </footer>
+
+      {/* Toast Notification */}
+      {toast && (
+        <div className="no-print fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-parchment-border bg-ink px-4 py-2 text-xs font-medium text-parchment-card shadow-elevated">
+          <CheckCircle2 className="h-3.5 w-3.5 text-gold" />
+          <span>{toast}</span>
+        </div>
+      )}
+    </div>
+  );
+}

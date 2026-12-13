@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #f3efe6;
+    color: #2b2620;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f3efe6;
+    background-image:
+      radial-gradient(
+        circle at 18% 12%,
+        rgba(166, 131, 56, 0.045) 0%,
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 84% 78%,
+        rgba(107, 106, 66, 0.05) 0%,
+        transparent 50%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(43, 38, 32, 0.012) 0px,
+        rgba(43, 38, 32, 0.012) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    color: #2b2620;
+  }
+}
+
+/* Subtle paper grain overlay */
+.paper-surface {
+  background-color: #faf7f0;
+  background-image: radial-gradient(
+    rgba(43, 38, 32, 0.028) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 14px 14px;
+}
+
+.quran-script {
+  font-family: var(--font-amiri-quran), 'Amiri Quran', 'Amiri', serif;
+  line-height: 2.35;
+  word-spacing: 0.08em;
+}
+
+/* TipTap editor RTL typography */
+.ProseMirror {
+  outline: none;
+  min-height: 460px;
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+  color: #2b2620;
+  font-size: 1.05rem;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: right;
+  color: #9b9488;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.65rem;
+  color: #2b2620;
+}
+
+.ProseMirror h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #2b2620;
+}
+
+.ProseMirror h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: #4f4e2f;
+}
+
+.ProseMirror p {
+  margin-bottom: 0.75rem;
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-right: 1.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-right: 1.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.ProseMirror blockquote {
+  border-right: 3px solid #a68338;
+  background-color: #f3efe6;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem 0 0 0.5rem;
+  margin: 0.85rem 0;
+  color: #2b2620;
+}
+
+.ProseMirror mark {
+  background-color: #f4edda;
+  color: #2b2620;
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eae4d7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9bfae;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9b9488;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-area {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+}
