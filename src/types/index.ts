@@ -47,6 +47,8 @@ export interface TafsirEntryResponse {
   isCached: boolean;
 }
 
+export type HadithMatchMode = 'all' | 'any' | 'exact';
+
 export interface HadithSearchResult {
   id: string;
   text: string;
@@ -56,6 +58,7 @@ export interface HadithSearchResult {
   grade: string;
   provider: 'dorar' | 'hadeethenc' | 'hadith-api';
   providerLabel: string;
+  editionSlug?: string;
 }
 
 export type CitationStyle = 'uthmani' | 'hadith' | 'academic';

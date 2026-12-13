@@ -1,1 +1,914 @@
-[{"number":1,"name":"Ø³ÙÙØ±ÙØ©Ù Ù±ÙÙÙÙØ§ØªÙØ­ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ù±ÙÙÙÙØ§ØªÙØ­ÙØ©Ù","englishName":"Al-Faatiha","revelationType":"Meccan","ayahCount":7},{"number":2,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙÙÙØ±ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙÙÙØ±ÙØ©Ù","englishName":"Al-Baqara","revelationType":"Medinan","ayahCount":286},{"number":3,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙ Ø¹ÙÙÛ¡Ø±ÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙ Ø¹ÙÙÛ¡Ø±ÙØ§ÙÙ","englishName":"Aal-i-Imraan","revelationType":"Medinan","ayahCount":200},{"number":4,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ³ÙØ§Ø¡Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ³ÙØ§Ø¡Ù","englishName":"An-Nisaa","revelationType":"Medinan","ayahCount":176},{"number":5,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§Ø¦ÙÙØ¯ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§Ø¦ÙÙØ¯ÙØ©Ù","englishName":"Al-Maaida","revelationType":"Medinan","ayahCount":120},{"number":6,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙÙÛ¡Ø¹ÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙÙÛ¡Ø¹ÙØ§ÙÙ","englishName":"Al-An'aam","revelationType":"Meccan","ayahCount":165},{"number":7,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ¹Û¡Ø±ÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ¹Û¡Ø±ÙØ§ÙÙ","englishName":"Al-A'raaf","revelationType":"Meccan","ayahCount":206},{"number":8,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙÙÙÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙÙÙÙØ§ÙÙ","englishName":"Al-Anfaal","revelationType":"Medinan","ayahCount":75},{"number":9,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÛ¡Ø¨ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÛ¡Ø¨ÙØ©Ù","englishName":"At-Tawba","revelationType":"Medinan","ayahCount":129},{"number":10,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙÙÙØ³Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙÙÙØ³Ù","englishName":"Yunus","revelationType":"Meccan","ayahCount":109},{"number":11,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙØ¯Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙØ¯Ù","englishName":"Hud","revelationType":"Meccan","ayahCount":123},{"number":12,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙØ³ÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙØ³ÙÙÙ","englishName":"Yusuf","revelationType":"Meccan","ayahCount":111},{"number":13,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ±ÙÙØ¹Û¡Ø¯Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ±ÙÙØ¹Û¡Ø¯Ù","englishName":"Ar-Ra'd","revelationType":"Medinan","ayahCount":43},{"number":14,"name":"Ø³ÙÙØ±ÙØ©Ù Ø¥ÙØ¨Û¡Ø±ÙØ§ÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø¥ÙØ¨Û¡Ø±ÙØ§ÙÙÙÙÙ","englishName":"Ibrahim","revelationType":"Meccan","ayahCount":52},{"number":15,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¬Û¡Ø±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¬Û¡Ø±Ù","englishName":"Al-Hijr","revelationType":"Meccan","ayahCount":99},{"number":16,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ­Û¡ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ­Û¡ÙÙ","englishName":"An-Nahl","revelationType":"Meccan","ayahCount":128},{"number":17,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¥ÙØ³Û¡Ø±ÙØ§Ø¡Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¥ÙØ³Û¡Ø±ÙØ§Ø¡Ù","englishName":"Al-Israa","revelationType":"Meccan","ayahCount":111},{"number":18,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡ÙÙ","englishName":"Al-Kahf","revelationType":"Meccan","ayahCount":110},{"number":19,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ±Û¡ÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ±Û¡ÙÙÙÙ","englishName":"Maryam","revelationType":"Meccan","ayahCount":98},{"number":20,"name":"Ø³ÙÙØ±ÙØ©Ù Ø·Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø·Ù","englishName":"Taa-Haa","revelationType":"Meccan","ayahCount":135},{"number":21,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙÙØ¨ÙÙÙØ§Ø¡Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙÙØ¨ÙÙÙØ§Ø¡Ù","englishName":"Al-Anbiyaa","revelationType":"Meccan","ayahCount":112},{"number":22,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¬ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¬ÙÙ","englishName":"Al-Hajj","revelationType":"Medinan","ayahCount":78},{"number":23,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¤Û¡ÙÙÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¤Û¡ÙÙÙÙÙÙÙ","englishName":"Al-Muminoon","revelationType":"Meccan","ayahCount":118},{"number":24,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ±Ù","englishName":"An-Noor","revelationType":"Medinan","ayahCount":64},{"number":25,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ±Û¡ÙÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ±Û¡ÙÙØ§ÙÙ","englishName":"Al-Furqaan","revelationType":"Meccan","ayahCount":77},{"number":26,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙØ¹ÙØ±ÙØ§Ø¡Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙØ¹ÙØ±ÙØ§Ø¡Ù","englishName":"Ash-Shu'araa","revelationType":"Meccan","ayahCount":227},{"number":27,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÛ¡ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÛ¡ÙÙ","englishName":"An-Naml","revelationType":"Meccan","ayahCount":93},{"number":28,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØµÙØµÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØµÙØµÙ","englishName":"Al-Qasas","revelationType":"Meccan","ayahCount":88},{"number":29,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙÙÙÙØ¨ÙÙØªÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙÙÙÙØ¨ÙÙØªÙ","englishName":"Al-Ankaboot","revelationType":"Meccan","ayahCount":69},{"number":30,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ±ÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ±ÙÙÙÙÙ","englishName":"Ar-Room","revelationType":"Meccan","ayahCount":60},{"number":31,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙÛ¡ÙÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙÛ¡ÙÙØ§ÙÙ","englishName":"Luqman","revelationType":"Meccan","ayahCount":34},{"number":32,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ³ÙÙØ¬Û¡Ø¯ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ³ÙÙØ¬Û¡Ø¯ÙØ©Ù","englishName":"As-Sajda","revelationType":"Meccan","ayahCount":30},{"number":33,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ­Û¡Ø²ÙØ§Ø¨Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ­Û¡Ø²ÙØ§Ø¨Ù","englishName":"Al-Ahzaab","revelationType":"Medinan","ayahCount":73},{"number":34,"name":"Ø³ÙÙØ±ÙØ©Ù Ø³ÙØ¨ÙØ¥Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø³ÙØ¨ÙØ¥Ù","englishName":"Saba","revelationType":"Meccan","ayahCount":54},{"number":35,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ§Ø·ÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ§Ø·ÙØ±Ù","englishName":"Faatir","revelationType":"Meccan","ayahCount":45},{"number":36,"name":"Ø³ÙÙØ±ÙØ©Ù ÙØ³Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙØ³Ù","englishName":"Yaseen","revelationType":"Meccan","ayahCount":83},{"number":37,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØµÙÙØ§ÙÙÙØ§ØªÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØµÙÙØ§ÙÙÙØ§ØªÙ","englishName":"As-Saaffaat","revelationType":"Meccan","ayahCount":182},{"number":38,"name":"Ø³ÙÙØ±ÙØ©Ù ØµÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù ØµÙ","englishName":"Saad","revelationType":"Meccan","ayahCount":88},{"number":39,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ²ÙÙÙÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ²ÙÙÙÙØ±Ù","englishName":"Az-Zumar","revelationType":"Meccan","ayahCount":75},{"number":40,"name":"Ø³ÙÙØ±ÙØ©Ù ØºÙØ§ÙÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ØºÙØ§ÙÙØ±Ù","englishName":"Ghafir","revelationType":"Meccan","ayahCount":85},{"number":41,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙØµÙÙÙÙØªÛ¡","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙØµÙÙÙÙØªÛ¡","englishName":"Fussilat","revelationType":"Meccan","ayahCount":54},{"number":42,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙÙØ±ÙÙÙ°","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙÙØ±ÙÙÙ°","englishName":"Ash-Shura","revelationType":"Meccan","ayahCount":53},{"number":43,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ²ÙÙØ®Û¡Ø±ÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ²ÙÙØ®Û¡Ø±ÙÙÙ","englishName":"Az-Zukhruf","revelationType":"Meccan","ayahCount":89},{"number":44,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¯ÙÙØ®ÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¯ÙÙØ®ÙØ§ÙÙ","englishName":"Ad-Dukhaan","revelationType":"Meccan","ayahCount":59},{"number":45,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¬ÙØ§Ø«ÙÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¬ÙØ§Ø«ÙÙÙØ©Ù","englishName":"Al-Jaathiya","revelationType":"Meccan","ayahCount":37},{"number":46,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ­Û¡ÙÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ­Û¡ÙÙØ§ÙÙ","englishName":"Al-Ahqaf","revelationType":"Meccan","ayahCount":35},{"number":47,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ­ÙÙÙÙØ¯Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ­ÙÙÙÙØ¯Ù","englishName":"Muhammad","revelationType":"Medinan","ayahCount":38},{"number":48,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØªÛ¡Ø­Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØªÛ¡Ø­Ù","englishName":"Al-Fath","revelationType":"Medinan","ayahCount":29},{"number":49,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¬ÙØ±ÙØ§ØªÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¬ÙØ±ÙØ§ØªÙ","englishName":"Al-Hujuraat","revelationType":"Medinan","ayahCount":18},{"number":50,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙ","englishName":"Qaaf","revelationType":"Meccan","ayahCount":45},{"number":51,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ°ÙÙØ§Ø±ÙÙÙØ§ØªÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ°ÙÙØ§Ø±ÙÙÙØ§ØªÙ","englishName":"Adh-Dhaariyat","revelationType":"Meccan","ayahCount":60},{"number":52,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ·ÙÙÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ·ÙÙÙØ±Ù","englishName":"At-Tur","revelationType":"Meccan","ayahCount":49},{"number":53,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ¬Û¡ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ¬Û¡ÙÙ","englishName":"An-Najm","revelationType":"Meccan","ayahCount":62},{"number":54,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ±Ù","englishName":"Al-Qamar","revelationType":"Meccan","ayahCount":55},{"number":55,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ±ÙÙØ­Û¡ÙÙÙ°Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ±ÙÙØ­Û¡ÙÙÙ°Ù","englishName":"Ar-Rahmaan","revelationType":"Medinan","ayahCount":78},{"number":56,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§ÙÙØ¹ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§ÙÙØ¹ÙØ©Ù","englishName":"Al-Waaqia","revelationType":"Meccan","ayahCount":96},{"number":57,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¯ÙÙØ¯Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ¯ÙÙØ¯Ù","englishName":"Al-Hadid","revelationType":"Medinan","ayahCount":29},{"number":58,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¬ÙØ§Ø¯ÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¬ÙØ§Ø¯ÙÙØ©Ù","englishName":"Al-Mujaadila","revelationType":"Medinan","ayahCount":22},{"number":59,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ´Û¡Ø±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ´Û¡Ø±Ù","englishName":"Al-Hashr","revelationType":"Medinan","ayahCount":24},{"number":60,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡ØªÙØ­ÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡ØªÙØ­ÙÙØ©Ù","englishName":"Al-Mumtahana","revelationType":"Medinan","ayahCount":13},{"number":61,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØµÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØµÙÙÙÙÙ","englishName":"As-Saff","revelationType":"Medinan","ayahCount":14},{"number":62,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¬ÙÙÙØ¹ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¬ÙÙÙØ¹ÙØ©Ù","englishName":"Al-Jumu'a","revelationType":"Medinan","ayahCount":11},{"number":63,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ§ÙÙÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ§ÙÙÙÙÙÙÙ","englishName":"Al-Munaafiqoon","revelationType":"Medinan","ayahCount":11},{"number":64,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙØºÙØ§Ø¨ÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙØºÙØ§Ø¨ÙÙÙ","englishName":"At-Taghaabun","revelationType":"Medinan","ayahCount":18},{"number":65,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ·ÙÙÙÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ·ÙÙÙÙØ§ÙÙ","englishName":"At-Talaaq","revelationType":"Medinan","ayahCount":12},{"number":66,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙØ­Û¡Ø±ÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙØ­Û¡Ø±ÙÙÙÙ","englishName":"At-Tahrim","revelationType":"Medinan","ayahCount":12},{"number":67,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡ÙÙ","englishName":"Al-Mulk","revelationType":"Meccan","ayahCount":30},{"number":68,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÙÙ","englishName":"Al-Qalam","revelationType":"Meccan","ayahCount":52},{"number":69,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ§ÙÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ­ÙØ§ÙÙÙØ©Ù","englishName":"Al-Haaqqa","revelationType":"Meccan","ayahCount":52},{"number":70,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¹ÙØ§Ø±ÙØ¬Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¹ÙØ§Ø±ÙØ¬Ù","englishName":"Al-Ma'aarij","revelationType":"Meccan","ayahCount":44},{"number":71,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙØ­Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙÙØ­Ù","englishName":"Nooh","revelationType":"Meccan","ayahCount":28},{"number":72,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¬ÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¬ÙÙÙÙ","englishName":"Al-Jinn","revelationType":"Meccan","ayahCount":28},{"number":73,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ²ÙÙÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ²ÙÙÙÙÙÙÙ","englishName":"Al-Muzzammil","revelationType":"Meccan","ayahCount":20},{"number":74,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¯ÙÙØ«ÙÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¯ÙÙØ«ÙÙØ±Ù","englishName":"Al-Muddaththir","revelationType":"Meccan","ayahCount":56},{"number":75,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ§ÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ§ÙÙØ©Ù","englishName":"Al-Qiyaama","revelationType":"Meccan","ayahCount":40},{"number":76,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¥ÙÙØ³ÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¥ÙÙØ³ÙØ§ÙÙ","englishName":"Al-Insaan","revelationType":"Medinan","ayahCount":31},{"number":77,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ±Û¡Ø³ÙÙÙØ§ØªÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ±Û¡Ø³ÙÙÙØ§ØªÙ","englishName":"Al-Mursalaat","revelationType":"Meccan","ayahCount":50},{"number":78,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ¨ÙØ¥Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ¨ÙØ¥Ù","englishName":"An-Naba","revelationType":"Meccan","ayahCount":40},{"number":79,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ§Ø²ÙØ¹ÙØ§ØªÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ§Ø²ÙØ¹ÙØ§ØªÙ","englishName":"An-Naazi'aat","revelationType":"Meccan","ayahCount":46},{"number":80,"name":"Ø³ÙÙØ±ÙØ©Ù Ø¹ÙØ¨ÙØ³Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø¹ÙØ¨ÙØ³Ù","englishName":"Abasa","revelationType":"Meccan","ayahCount":42},{"number":81,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÛ¡ÙÙÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÛ¡ÙÙÙØ±Ù","englishName":"At-Takwir","revelationType":"Meccan","ayahCount":29},{"number":82,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ§ÙÙÙØ·ÙØ§Ø±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ§ÙÙÙØ·ÙØ§Ø±Ù","englishName":"Al-Infitaar","revelationType":"Meccan","ayahCount":19},{"number":83,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ·ÙÙÙÙÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ·ÙÙÙÙÙÙÙÙÙ","englishName":"Al-Mutaffifin","revelationType":"Meccan","ayahCount":36},{"number":84,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ§ÙØ´ÙÙÙØ§ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ§ÙØ´ÙÙÙØ§ÙÙ","englishName":"Al-Inshiqaaq","revelationType":"Meccan","ayahCount":25},{"number":85,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙØ±ÙÙØ¬Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙØ±ÙÙØ¬Ù","englishName":"Al-Burooj","revelationType":"Meccan","ayahCount":22},{"number":86,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ·ÙÙØ§Ø±ÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ·ÙÙØ§Ø±ÙÙÙ","englishName":"At-Taariq","revelationType":"Meccan","ayahCount":17},{"number":87,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ¹Û¡ÙÙÙÙ°","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ£ÙØ¹Û¡ÙÙÙÙ°","englishName":"Al-A'laa","revelationType":"Meccan","ayahCount":19},{"number":88,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØºÙØ§Ø´ÙÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØºÙØ§Ø´ÙÙÙØ©Ù","englishName":"Al-Ghaashiya","revelationType":"Meccan","ayahCount":26},{"number":89,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¬Û¡Ø±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¬Û¡Ø±Ù","englishName":"Al-Fajr","revelationType":"Meccan","ayahCount":30},{"number":90,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙÙÙØ¯Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙÙÙØ¯Ù","englishName":"Al-Balad","revelationType":"Meccan","ayahCount":20},{"number":91,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙÙÛ¡Ø³Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙÙÛ¡Ø³Ù","englishName":"Ash-Shams","revelationType":"Meccan","ayahCount":15},{"number":92,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÛ¡ÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÛ¡ÙÙ","englishName":"Al-Lail","revelationType":"Meccan","ayahCount":21},{"number":93,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¶ÙÙØ­ÙÙÙ°","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¶ÙÙØ­ÙÙÙ°","englishName":"Ad-Dhuhaa","revelationType":"Meccan","ayahCount":11},{"number":94,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙØ±Û¡Ø­Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ´ÙÙØ±Û¡Ø­Ù","englishName":"Ash-Sharh","revelationType":"Meccan","ayahCount":8},{"number":95,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÙÙ","englishName":"At-Tin","revelationType":"Meccan","ayahCount":8},{"number":96,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙÙÙÙÙ","englishName":"Al-Alaq","revelationType":"Meccan","ayahCount":19},{"number":97,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¯Û¡Ø±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ¯Û¡Ø±Ù","englishName":"Al-Qadr","revelationType":"Meccan","ayahCount":5},{"number":98,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙÙÙÙÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¨ÙÙÙÙÙÙØ©Ù","englishName":"Al-Bayyina","revelationType":"Medinan","ayahCount":8},{"number":99,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ²ÙÙÙÛ¡Ø²ÙÙÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ²ÙÙÙÛ¡Ø²ÙÙÙØ©Ù","englishName":"Az-Zalzala","revelationType":"Medinan","ayahCount":8},{"number":100,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙØ§Ø¯ÙÙÙØ§ØªÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙØ§Ø¯ÙÙÙØ§ØªÙ","englishName":"Al-Aadiyaat","revelationType":"Meccan","ayahCount":11},{"number":101,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§Ø±ÙØ¹ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§Ø±ÙØ¹ÙØ©Ù","englishName":"Al-Qaari'a","revelationType":"Meccan","ayahCount":11},{"number":102,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÙØ§Ø«ÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØªÙÙÙÙØ§Ø«ÙØ±Ù","englishName":"At-Takaathur","revelationType":"Meccan","ayahCount":8},{"number":103,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙØµÛ¡Ø±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¹ÙØµÛ¡Ø±Ù","englishName":"Al-Asr","revelationType":"Meccan","ayahCount":3},{"number":104,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ²ÙØ©Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙØ²ÙØ©Ù","englishName":"Al-Humaza","revelationType":"Meccan","ayahCount":9},{"number":105,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÙ","englishName":"Al-Fil","revelationType":"Meccan","ayahCount":5},{"number":106,"name":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ±ÙÙÛ¡Ø´Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù ÙÙØ±ÙÙÛ¡Ø´Ù","englishName":"Quraish","revelationType":"Meccan","ayahCount":4},{"number":107,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§Ø¹ÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§Ø¹ÙÙÙÙ","englishName":"Al-Maa'un","revelationType":"Meccan","ayahCount":7},{"number":108,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡Ø«ÙØ±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÛ¡Ø«ÙØ±Ù","englishName":"Al-Kawthar","revelationType":"Meccan","ayahCount":3},{"number":109,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§ÙÙØ±ÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ§ÙÙØ±ÙÙÙÙ","englishName":"Al-Kaafiroon","revelationType":"Meccan","ayahCount":6},{"number":110,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØµÛ¡Ø±Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØµÛ¡Ø±Ù","englishName":"An-Nasr","revelationType":"Medinan","ayahCount":3},{"number":111,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ³ÙØ¯Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙØ³ÙØ¯Ù","englishName":"Al-Masad","revelationType":"Meccan","ayahCount":5},{"number":112,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¥ÙØ®Û¡ÙÙØ§ØµÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙØ¥ÙØ®Û¡ÙÙØ§ØµÙ","englishName":"Al-Ikhlaas","revelationType":"Meccan","ayahCount":4},{"number":113,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÙÙ","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙÙÙÙ","englishName":"Al-Falaq","revelationType":"Meccan","ayahCount":5},{"number":114,"name":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ§Ø³Ù","shortName":"Ø³ÙÙØ±ÙØ©Ù Ø§ÙÙÙÙØ§Ø³Ù","englishName":"An-Naas","revelationType":"Meccan","ayahCount":6}]
+[
+  {
+    "number": 1,
+    "name": "سُورَةُ ٱلْفَاتِحَةِ",
+    "shortName": "سُورَةُ ٱلْفَاتِحَةِ",
+    "englishName": "Al-Faatiha",
+    "revelationType": "Meccan",
+    "ayahCount": 7
+  },
+  {
+    "number": 2,
+    "name": "سُورَةُ البَقَرَةِ",
+    "shortName": "سُورَةُ البَقَرَةِ",
+    "englishName": "Al-Baqara",
+    "revelationType": "Medinan",
+    "ayahCount": 286
+  },
+  {
+    "number": 3,
+    "name": "سُورَةُ آلِ عِمۡرَانَ",
+    "shortName": "سُورَةُ آلِ عِمۡرَانَ",
+    "englishName": "Aal-i-Imraan",
+    "revelationType": "Medinan",
+    "ayahCount": 200
+  },
+  {
+    "number": 4,
+    "name": "سُورَةُ النِّسَاءِ",
+    "shortName": "سُورَةُ النِّسَاءِ",
+    "englishName": "An-Nisaa",
+    "revelationType": "Medinan",
+    "ayahCount": 176
+  },
+  {
+    "number": 5,
+    "name": "سُورَةُ المَائـِدَةِ",
+    "shortName": "سُورَةُ المَائـِدَةِ",
+    "englishName": "Al-Maaida",
+    "revelationType": "Medinan",
+    "ayahCount": 120
+  },
+  {
+    "number": 6,
+    "name": "سُورَةُ الأَنۡعَامِ",
+    "shortName": "سُورَةُ الأَنۡعَامِ",
+    "englishName": "Al-An'aam",
+    "revelationType": "Meccan",
+    "ayahCount": 165
+  },
+  {
+    "number": 7,
+    "name": "سُورَةُ الأَعۡرَافِ",
+    "shortName": "سُورَةُ الأَعۡرَافِ",
+    "englishName": "Al-A'raaf",
+    "revelationType": "Meccan",
+    "ayahCount": 206
+  },
+  {
+    "number": 8,
+    "name": "سُورَةُ الأَنفَالِ",
+    "shortName": "سُورَةُ الأَنفَالِ",
+    "englishName": "Al-Anfaal",
+    "revelationType": "Medinan",
+    "ayahCount": 75
+  },
+  {
+    "number": 9,
+    "name": "سُورَةُ التَّوۡبَةِ",
+    "shortName": "سُورَةُ التَّوۡبَةِ",
+    "englishName": "At-Tawba",
+    "revelationType": "Medinan",
+    "ayahCount": 129
+  },
+  {
+    "number": 10,
+    "name": "سُورَةُ يُونُسَ",
+    "shortName": "سُورَةُ يُونُسَ",
+    "englishName": "Yunus",
+    "revelationType": "Meccan",
+    "ayahCount": 109
+  },
+  {
+    "number": 11,
+    "name": "سُورَةُ هُودٍ",
+    "shortName": "سُورَةُ هُودٍ",
+    "englishName": "Hud",
+    "revelationType": "Meccan",
+    "ayahCount": 123
+  },
+  {
+    "number": 12,
+    "name": "سُورَةُ يُوسُفَ",
+    "shortName": "سُورَةُ يُوسُفَ",
+    "englishName": "Yusuf",
+    "revelationType": "Meccan",
+    "ayahCount": 111
+  },
+  {
+    "number": 13,
+    "name": "سُورَةُ الرَّعۡدِ",
+    "shortName": "سُورَةُ الرَّعۡدِ",
+    "englishName": "Ar-Ra'd",
+    "revelationType": "Medinan",
+    "ayahCount": 43
+  },
+  {
+    "number": 14,
+    "name": "سُورَةُ إِبۡرَاهِيمَ",
+    "shortName": "سُورَةُ إِبۡرَاهِيمَ",
+    "englishName": "Ibrahim",
+    "revelationType": "Meccan",
+    "ayahCount": 52
+  },
+  {
+    "number": 15,
+    "name": "سُورَةُ الحِجۡرِ",
+    "shortName": "سُورَةُ الحِجۡرِ",
+    "englishName": "Al-Hijr",
+    "revelationType": "Meccan",
+    "ayahCount": 99
+  },
+  {
+    "number": 16,
+    "name": "سُورَةُ النَّحۡلِ",
+    "shortName": "سُورَةُ النَّحۡلِ",
+    "englishName": "An-Nahl",
+    "revelationType": "Meccan",
+    "ayahCount": 128
+  },
+  {
+    "number": 17,
+    "name": "سُورَةُ الإِسۡرَاءِ",
+    "shortName": "سُورَةُ الإِسۡرَاءِ",
+    "englishName": "Al-Israa",
+    "revelationType": "Meccan",
+    "ayahCount": 111
+  },
+  {
+    "number": 18,
+    "name": "سُورَةُ الكَهۡفِ",
+    "shortName": "سُورَةُ الكَهۡفِ",
+    "englishName": "Al-Kahf",
+    "revelationType": "Meccan",
+    "ayahCount": 110
+  },
+  {
+    "number": 19,
+    "name": "سُورَةُ مَرۡيَمَ",
+    "shortName": "سُورَةُ مَرۡيَمَ",
+    "englishName": "Maryam",
+    "revelationType": "Meccan",
+    "ayahCount": 98
+  },
+  {
+    "number": 20,
+    "name": "سُورَةُ طه",
+    "shortName": "سُورَةُ طه",
+    "englishName": "Taa-Haa",
+    "revelationType": "Meccan",
+    "ayahCount": 135
+  },
+  {
+    "number": 21,
+    "name": "سُورَةُ الأَنبِيَاءِ",
+    "shortName": "سُورَةُ الأَنبِيَاءِ",
+    "englishName": "Al-Anbiyaa",
+    "revelationType": "Meccan",
+    "ayahCount": 112
+  },
+  {
+    "number": 22,
+    "name": "سُورَةُ الحَجِّ",
+    "shortName": "سُورَةُ الحَجِّ",
+    "englishName": "Al-Hajj",
+    "revelationType": "Medinan",
+    "ayahCount": 78
+  },
+  {
+    "number": 23,
+    "name": "سُورَةُ المُؤۡمِنُونَ",
+    "shortName": "سُورَةُ المُؤۡمِنُونَ",
+    "englishName": "Al-Muminoon",
+    "revelationType": "Meccan",
+    "ayahCount": 118
+  },
+  {
+    "number": 24,
+    "name": "سُورَةُ النُّورِ",
+    "shortName": "سُورَةُ النُّورِ",
+    "englishName": "An-Noor",
+    "revelationType": "Medinan",
+    "ayahCount": 64
+  },
+  {
+    "number": 25,
+    "name": "سُورَةُ الفُرۡقَانِ",
+    "shortName": "سُورَةُ الفُرۡقَانِ",
+    "englishName": "Al-Furqaan",
+    "revelationType": "Meccan",
+    "ayahCount": 77
+  },
+  {
+    "number": 26,
+    "name": "سُورَةُ الشُّعَرَاءِ",
+    "shortName": "سُورَةُ الشُّعَرَاءِ",
+    "englishName": "Ash-Shu'araa",
+    "revelationType": "Meccan",
+    "ayahCount": 227
+  },
+  {
+    "number": 27,
+    "name": "سُورَةُ النَّمۡلِ",
+    "shortName": "سُورَةُ النَّمۡلِ",
+    "englishName": "An-Naml",
+    "revelationType": "Meccan",
+    "ayahCount": 93
+  },
+  {
+    "number": 28,
+    "name": "سُورَةُ القَصَصِ",
+    "shortName": "سُورَةُ القَصَصِ",
+    "englishName": "Al-Qasas",
+    "revelationType": "Meccan",
+    "ayahCount": 88
+  },
+  {
+    "number": 29,
+    "name": "سُورَةُ العَنكَبُوتِ",
+    "shortName": "سُورَةُ العَنكَبُوتِ",
+    "englishName": "Al-Ankaboot",
+    "revelationType": "Meccan",
+    "ayahCount": 69
+  },
+  {
+    "number": 30,
+    "name": "سُورَةُ الرُّومِ",
+    "shortName": "سُورَةُ الرُّومِ",
+    "englishName": "Ar-Room",
+    "revelationType": "Meccan",
+    "ayahCount": 60
+  },
+  {
+    "number": 31,
+    "name": "سُورَةُ لُقۡمَانَ",
+    "shortName": "سُورَةُ لُقۡمَانَ",
+    "englishName": "Luqman",
+    "revelationType": "Meccan",
+    "ayahCount": 34
+  },
+  {
+    "number": 32,
+    "name": "سُورَةُ السَّجۡدَةِ",
+    "shortName": "سُورَةُ السَّجۡدَةِ",
+    "englishName": "As-Sajda",
+    "revelationType": "Meccan",
+    "ayahCount": 30
+  },
+  {
+    "number": 33,
+    "name": "سُورَةُ الأَحۡزَابِ",
+    "shortName": "سُورَةُ الأَحۡزَابِ",
+    "englishName": "Al-Ahzaab",
+    "revelationType": "Medinan",
+    "ayahCount": 73
+  },
+  {
+    "number": 34,
+    "name": "سُورَةُ سَبَإٍ",
+    "shortName": "سُورَةُ سَبَإٍ",
+    "englishName": "Saba",
+    "revelationType": "Meccan",
+    "ayahCount": 54
+  },
+  {
+    "number": 35,
+    "name": "سُورَةُ فَاطِرٍ",
+    "shortName": "سُورَةُ فَاطِرٍ",
+    "englishName": "Faatir",
+    "revelationType": "Meccan",
+    "ayahCount": 45
+  },
+  {
+    "number": 36,
+    "name": "سُورَةُ يسٓ",
+    "shortName": "سُورَةُ يسٓ",
+    "englishName": "Yaseen",
+    "revelationType": "Meccan",
+    "ayahCount": 83
+  },
+  {
+    "number": 37,
+    "name": "سُورَةُ الصَّافَّاتِ",
+    "shortName": "سُورَةُ الصَّافَّاتِ",
+    "englishName": "As-Saaffaat",
+    "revelationType": "Meccan",
+    "ayahCount": 182
+  },
+  {
+    "number": 38,
+    "name": "سُورَةُ صٓ",
+    "shortName": "سُورَةُ صٓ",
+    "englishName": "Saad",
+    "revelationType": "Meccan",
+    "ayahCount": 88
+  },
+  {
+    "number": 39,
+    "name": "سُورَةُ الزُّمَرِ",
+    "shortName": "سُورَةُ الزُّمَرِ",
+    "englishName": "Az-Zumar",
+    "revelationType": "Meccan",
+    "ayahCount": 75
+  },
+  {
+    "number": 40,
+    "name": "سُورَةُ غَافِرٍ",
+    "shortName": "سُورَةُ غَافِرٍ",
+    "englishName": "Ghafir",
+    "revelationType": "Meccan",
+    "ayahCount": 85
+  },
+  {
+    "number": 41,
+    "name": "سُورَةُ فُصِّلَتۡ",
+    "shortName": "سُورَةُ فُصِّلَتۡ",
+    "englishName": "Fussilat",
+    "revelationType": "Meccan",
+    "ayahCount": 54
+  },
+  {
+    "number": 42,
+    "name": "سُورَةُ الشُّورَىٰ",
+    "shortName": "سُورَةُ الشُّورَىٰ",
+    "englishName": "Ash-Shura",
+    "revelationType": "Meccan",
+    "ayahCount": 53
+  },
+  {
+    "number": 43,
+    "name": "سُورَةُ الزُّخۡرُفِ",
+    "shortName": "سُورَةُ الزُّخۡرُفِ",
+    "englishName": "Az-Zukhruf",
+    "revelationType": "Meccan",
+    "ayahCount": 89
+  },
+  {
+    "number": 44,
+    "name": "سُورَةُ الدُّخَانِ",
+    "shortName": "سُورَةُ الدُّخَانِ",
+    "englishName": "Ad-Dukhaan",
+    "revelationType": "Meccan",
+    "ayahCount": 59
+  },
+  {
+    "number": 45,
+    "name": "سُورَةُ الجَاثِيَةِ",
+    "shortName": "سُورَةُ الجَاثِيَةِ",
+    "englishName": "Al-Jaathiya",
+    "revelationType": "Meccan",
+    "ayahCount": 37
+  },
+  {
+    "number": 46,
+    "name": "سُورَةُ الأَحۡقَافِ",
+    "shortName": "سُورَةُ الأَحۡقَافِ",
+    "englishName": "Al-Ahqaf",
+    "revelationType": "Meccan",
+    "ayahCount": 35
+  },
+  {
+    "number": 47,
+    "name": "سُورَةُ مُحَمَّدٍ",
+    "shortName": "سُورَةُ مُحَمَّدٍ",
+    "englishName": "Muhammad",
+    "revelationType": "Medinan",
+    "ayahCount": 38
+  },
+  {
+    "number": 48,
+    "name": "سُورَةُ الفَتۡحِ",
+    "shortName": "سُورَةُ الفَتۡحِ",
+    "englishName": "Al-Fath",
+    "revelationType": "Medinan",
+    "ayahCount": 29
+  },
+  {
+    "number": 49,
+    "name": "سُورَةُ الحُجُرَاتِ",
+    "shortName": "سُورَةُ الحُجُرَاتِ",
+    "englishName": "Al-Hujuraat",
+    "revelationType": "Medinan",
+    "ayahCount": 18
+  },
+  {
+    "number": 50,
+    "name": "سُورَةُ قٓ",
+    "shortName": "سُورَةُ قٓ",
+    "englishName": "Qaaf",
+    "revelationType": "Meccan",
+    "ayahCount": 45
+  },
+  {
+    "number": 51,
+    "name": "سُورَةُ الذَّارِيَاتِ",
+    "shortName": "سُورَةُ الذَّارِيَاتِ",
+    "englishName": "Adh-Dhaariyat",
+    "revelationType": "Meccan",
+    "ayahCount": 60
+  },
+  {
+    "number": 52,
+    "name": "سُورَةُ الطُّورِ",
+    "shortName": "سُورَةُ الطُّورِ",
+    "englishName": "At-Tur",
+    "revelationType": "Meccan",
+    "ayahCount": 49
+  },
+  {
+    "number": 53,
+    "name": "سُورَةُ النَّجۡمِ",
+    "shortName": "سُورَةُ النَّجۡمِ",
+    "englishName": "An-Najm",
+    "revelationType": "Meccan",
+    "ayahCount": 62
+  },
+  {
+    "number": 54,
+    "name": "سُورَةُ القَمَرِ",
+    "shortName": "سُورَةُ القَمَرِ",
+    "englishName": "Al-Qamar",
+    "revelationType": "Meccan",
+    "ayahCount": 55
+  },
+  {
+    "number": 55,
+    "name": "سُورَةُ الرَّحۡمَٰن",
+    "shortName": "سُورَةُ الرَّحۡمَٰن",
+    "englishName": "Ar-Rahmaan",
+    "revelationType": "Medinan",
+    "ayahCount": 78
+  },
+  {
+    "number": 56,
+    "name": "سُورَةُ الوَاقِعَةِ",
+    "shortName": "سُورَةُ الوَاقِعَةِ",
+    "englishName": "Al-Waaqia",
+    "revelationType": "Meccan",
+    "ayahCount": 96
+  },
+  {
+    "number": 57,
+    "name": "سُورَةُ الحَدِيدِ",
+    "shortName": "سُورَةُ الحَدِيدِ",
+    "englishName": "Al-Hadid",
+    "revelationType": "Medinan",
+    "ayahCount": 29
+  },
+  {
+    "number": 58,
+    "name": "سُورَةُ المُجَادلَةِ",
+    "shortName": "سُورَةُ المُجَادلَةِ",
+    "englishName": "Al-Mujaadila",
+    "revelationType": "Medinan",
+    "ayahCount": 22
+  },
+  {
+    "number": 59,
+    "name": "سُورَةُ الحَشۡرِ",
+    "shortName": "سُورَةُ الحَشۡرِ",
+    "englishName": "Al-Hashr",
+    "revelationType": "Medinan",
+    "ayahCount": 24
+  },
+  {
+    "number": 60,
+    "name": "سُورَةُ المُمۡتَحنَةِ",
+    "shortName": "سُورَةُ المُمۡتَحنَةِ",
+    "englishName": "Al-Mumtahana",
+    "revelationType": "Medinan",
+    "ayahCount": 13
+  },
+  {
+    "number": 61,
+    "name": "سُورَةُ الصَّفِّ",
+    "shortName": "سُورَةُ الصَّفِّ",
+    "englishName": "As-Saff",
+    "revelationType": "Medinan",
+    "ayahCount": 14
+  },
+  {
+    "number": 62,
+    "name": "سُورَةُ الجُمُعَةِ",
+    "shortName": "سُورَةُ الجُمُعَةِ",
+    "englishName": "Al-Jumu'a",
+    "revelationType": "Medinan",
+    "ayahCount": 11
+  },
+  {
+    "number": 63,
+    "name": "سُورَةُ المُنَافِقُونَ",
+    "shortName": "سُورَةُ المُنَافِقُونَ",
+    "englishName": "Al-Munaafiqoon",
+    "revelationType": "Medinan",
+    "ayahCount": 11
+  },
+  {
+    "number": 64,
+    "name": "سُورَةُ التَّغَابُنِ",
+    "shortName": "سُورَةُ التَّغَابُنِ",
+    "englishName": "At-Taghaabun",
+    "revelationType": "Medinan",
+    "ayahCount": 18
+  },
+  {
+    "number": 65,
+    "name": "سُورَةُ الطَّلَاقِ",
+    "shortName": "سُورَةُ الطَّلَاقِ",
+    "englishName": "At-Talaaq",
+    "revelationType": "Medinan",
+    "ayahCount": 12
+  },
+  {
+    "number": 66,
+    "name": "سُورَةُ التَّحۡرِيمِ",
+    "shortName": "سُورَةُ التَّحۡرِيمِ",
+    "englishName": "At-Tahrim",
+    "revelationType": "Medinan",
+    "ayahCount": 12
+  },
+  {
+    "number": 67,
+    "name": "سُورَةُ المُلۡكِ",
+    "shortName": "سُورَةُ المُلۡكِ",
+    "englishName": "Al-Mulk",
+    "revelationType": "Meccan",
+    "ayahCount": 30
+  },
+  {
+    "number": 68,
+    "name": "سُورَةُ القَلَمِ",
+    "shortName": "سُورَةُ القَلَمِ",
+    "englishName": "Al-Qalam",
+    "revelationType": "Meccan",
+    "ayahCount": 52
+  },
+  {
+    "number": 69,
+    "name": "سُورَةُ الحَاقَّةِ",
+    "shortName": "سُورَةُ الحَاقَّةِ",
+    "englishName": "Al-Haaqqa",
+    "revelationType": "Meccan",
+    "ayahCount": 52
+  },
+  {
+    "number": 70,
+    "name": "سُورَةُ المَعَارِجِ",
+    "shortName": "سُورَةُ المَعَارِجِ",
+    "englishName": "Al-Ma'aarij",
+    "revelationType": "Meccan",
+    "ayahCount": 44
+  },
+  {
+    "number": 71,
+    "name": "سُورَةُ نُوحٍ",
+    "shortName": "سُورَةُ نُوحٍ",
+    "englishName": "Nooh",
+    "revelationType": "Meccan",
+    "ayahCount": 28
+  },
+  {
+    "number": 72,
+    "name": "سُورَةُ الجِنِّ",
+    "shortName": "سُورَةُ الجِنِّ",
+    "englishName": "Al-Jinn",
+    "revelationType": "Meccan",
+    "ayahCount": 28
+  },
+  {
+    "number": 73,
+    "name": "سُورَةُ المُزَّمِّلِ",
+    "shortName": "سُورَةُ المُزَّمِّلِ",
+    "englishName": "Al-Muzzammil",
+    "revelationType": "Meccan",
+    "ayahCount": 20
+  },
+  {
+    "number": 74,
+    "name": "سُورَةُ المُدَّثِّرِ",
+    "shortName": "سُورَةُ المُدَّثِّرِ",
+    "englishName": "Al-Muddaththir",
+    "revelationType": "Meccan",
+    "ayahCount": 56
+  },
+  {
+    "number": 75,
+    "name": "سُورَةُ القِيَامَةِ",
+    "shortName": "سُورَةُ القِيَامَةِ",
+    "englishName": "Al-Qiyaama",
+    "revelationType": "Meccan",
+    "ayahCount": 40
+  },
+  {
+    "number": 76,
+    "name": "سُورَةُ الإِنسَانِ",
+    "shortName": "سُورَةُ الإِنسَانِ",
+    "englishName": "Al-Insaan",
+    "revelationType": "Medinan",
+    "ayahCount": 31
+  },
+  {
+    "number": 77,
+    "name": "سُورَةُ المُرۡسَلَاتِ",
+    "shortName": "سُورَةُ المُرۡسَلَاتِ",
+    "englishName": "Al-Mursalaat",
+    "revelationType": "Meccan",
+    "ayahCount": 50
+  },
+  {
+    "number": 78,
+    "name": "سُورَةُ النَّبَإِ",
+    "shortName": "سُورَةُ النَّبَإِ",
+    "englishName": "An-Naba",
+    "revelationType": "Meccan",
+    "ayahCount": 40
+  },
+  {
+    "number": 79,
+    "name": "سُورَةُ النَّازِعَاتِ",
+    "shortName": "سُورَةُ النَّازِعَاتِ",
+    "englishName": "An-Naazi'aat",
+    "revelationType": "Meccan",
+    "ayahCount": 46
+  },
+  {
+    "number": 80,
+    "name": "سُورَةُ عَبَسَ",
+    "shortName": "سُورَةُ عَبَسَ",
+    "englishName": "Abasa",
+    "revelationType": "Meccan",
+    "ayahCount": 42
+  },
+  {
+    "number": 81,
+    "name": "سُورَةُ التَّكۡوِيرِ",
+    "shortName": "سُورَةُ التَّكۡوِيرِ",
+    "englishName": "At-Takwir",
+    "revelationType": "Meccan",
+    "ayahCount": 29
+  },
+  {
+    "number": 82,
+    "name": "سُورَةُ الانفِطَارِ",
+    "shortName": "سُورَةُ الانفِطَارِ",
+    "englishName": "Al-Infitaar",
+    "revelationType": "Meccan",
+    "ayahCount": 19
+  },
+  {
+    "number": 83,
+    "name": "سُورَةُ المُطَفِّفِينَ",
+    "shortName": "سُورَةُ المُطَفِّفِينَ",
+    "englishName": "Al-Mutaffifin",
+    "revelationType": "Meccan",
+    "ayahCount": 36
+  },
+  {
+    "number": 84,
+    "name": "سُورَةُ الانشِقَاقِ",
+    "shortName": "سُورَةُ الانشِقَاقِ",
+    "englishName": "Al-Inshiqaaq",
+    "revelationType": "Meccan",
+    "ayahCount": 25
+  },
+  {
+    "number": 85,
+    "name": "سُورَةُ البُرُوجِ",
+    "shortName": "سُورَةُ البُرُوجِ",
+    "englishName": "Al-Burooj",
+    "revelationType": "Meccan",
+    "ayahCount": 22
+  },
+  {
+    "number": 86,
+    "name": "سُورَةُ الطَّارِقِ",
+    "shortName": "سُورَةُ الطَّارِقِ",
+    "englishName": "At-Taariq",
+    "revelationType": "Meccan",
+    "ayahCount": 17
+  },
+  {
+    "number": 87,
+    "name": "سُورَةُ الأَعۡلَىٰ",
+    "shortName": "سُورَةُ الأَعۡلَىٰ",
+    "englishName": "Al-A'laa",
+    "revelationType": "Meccan",
+    "ayahCount": 19
+  },
+  {
+    "number": 88,
+    "name": "سُورَةُ الغَاشِيَةِ",
+    "shortName": "سُورَةُ الغَاشِيَةِ",
+    "englishName": "Al-Ghaashiya",
+    "revelationType": "Meccan",
+    "ayahCount": 26
+  },
+  {
+    "number": 89,
+    "name": "سُورَةُ الفَجۡرِ",
+    "shortName": "سُورَةُ الفَجۡرِ",
+    "englishName": "Al-Fajr",
+    "revelationType": "Meccan",
+    "ayahCount": 30
+  },
+  {
+    "number": 90,
+    "name": "سُورَةُ البَلَدِ",
+    "shortName": "سُورَةُ البَلَدِ",
+    "englishName": "Al-Balad",
+    "revelationType": "Meccan",
+    "ayahCount": 20
+  },
+  {
+    "number": 91,
+    "name": "سُورَةُ الشَّمۡسِ",
+    "shortName": "سُورَةُ الشَّمۡسِ",
+    "englishName": "Ash-Shams",
+    "revelationType": "Meccan",
+    "ayahCount": 15
+  },
+  {
+    "number": 92,
+    "name": "سُورَةُ اللَّيۡلِ",
+    "shortName": "سُورَةُ اللَّيۡلِ",
+    "englishName": "Al-Lail",
+    "revelationType": "Meccan",
+    "ayahCount": 21
+  },
+  {
+    "number": 93,
+    "name": "سُورَةُ الضُّحَىٰ",
+    "shortName": "سُورَةُ الضُّحَىٰ",
+    "englishName": "Ad-Dhuhaa",
+    "revelationType": "Meccan",
+    "ayahCount": 11
+  },
+  {
+    "number": 94,
+    "name": "سُورَةُ الشَّرۡحِ",
+    "shortName": "سُورَةُ الشَّرۡحِ",
+    "englishName": "Ash-Sharh",
+    "revelationType": "Meccan",
+    "ayahCount": 8
+  },
+  {
+    "number": 95,
+    "name": "سُورَةُ التِّينِ",
+    "shortName": "سُورَةُ التِّينِ",
+    "englishName": "At-Tin",
+    "revelationType": "Meccan",
+    "ayahCount": 8
+  },
+  {
+    "number": 96,
+    "name": "سُورَةُ العَلَقِ",
+    "shortName": "سُورَةُ العَلَقِ",
+    "englishName": "Al-Alaq",
+    "revelationType": "Meccan",
+    "ayahCount": 19
+  },
+  {
+    "number": 97,
+    "name": "سُورَةُ القَدۡرِ",
+    "shortName": "سُورَةُ القَدۡرِ",
+    "englishName": "Al-Qadr",
+    "revelationType": "Meccan",
+    "ayahCount": 5
+  },
+  {
+    "number": 98,
+    "name": "سُورَةُ البَيِّنَةِ",
+    "shortName": "سُورَةُ البَيِّنَةِ",
+    "englishName": "Al-Bayyina",
+    "revelationType": "Medinan",
+    "ayahCount": 8
+  },
+  {
+    "number": 99,
+    "name": "سُورَةُ الزَّلۡزَلَةِ",
+    "shortName": "سُورَةُ الزَّلۡزَلَةِ",
+    "englishName": "Az-Zalzala",
+    "revelationType": "Medinan",
+    "ayahCount": 8
+  },
+  {
+    "number": 100,
+    "name": "سُورَةُ العَادِيَاتِ",
+    "shortName": "سُورَةُ العَادِيَاتِ",
+    "englishName": "Al-Aadiyaat",
+    "revelationType": "Meccan",
+    "ayahCount": 11
+  },
+  {
+    "number": 101,
+    "name": "سُورَةُ القَارِعَةِ",
+    "shortName": "سُورَةُ القَارِعَةِ",
+    "englishName": "Al-Qaari'a",
+    "revelationType": "Meccan",
+    "ayahCount": 11
+  },
+  {
+    "number": 102,
+    "name": "سُورَةُ التَّكَاثُرِ",
+    "shortName": "سُورَةُ التَّكَاثُرِ",
+    "englishName": "At-Takaathur",
+    "revelationType": "Meccan",
+    "ayahCount": 8
+  },
+  {
+    "number": 103,
+    "name": "سُورَةُ العَصۡرِ",
+    "shortName": "سُورَةُ العَصۡرِ",
+    "englishName": "Al-Asr",
+    "revelationType": "Meccan",
+    "ayahCount": 3
+  },
+  {
+    "number": 104,
+    "name": "سُورَةُ الهُمَزَةِ",
+    "shortName": "سُورَةُ الهُمَزَةِ",
+    "englishName": "Al-Humaza",
+    "revelationType": "Meccan",
+    "ayahCount": 9
+  },
+  {
+    "number": 105,
+    "name": "سُورَةُ الفِيلِ",
+    "shortName": "سُورَةُ الفِيلِ",
+    "englishName": "Al-Fil",
+    "revelationType": "Meccan",
+    "ayahCount": 5
+  },
+  {
+    "number": 106,
+    "name": "سُورَةُ قُرَيۡشٍ",
+    "shortName": "سُورَةُ قُرَيۡشٍ",
+    "englishName": "Quraish",
+    "revelationType": "Meccan",
+    "ayahCount": 4
+  },
+  {
+    "number": 107,
+    "name": "سُورَةُ المَاعُونِ",
+    "shortName": "سُورَةُ المَاعُونِ",
+    "englishName": "Al-Maa'un",
+    "revelationType": "Meccan",
+    "ayahCount": 7
+  },
+  {
+    "number": 108,
+    "name": "سُورَةُ الكَوۡثَرِ",
+    "shortName": "سُورَةُ الكَوۡثَرِ",
+    "englishName": "Al-Kawthar",
+    "revelationType": "Meccan",
+    "ayahCount": 3
+  },
+  {
+    "number": 109,
+    "name": "سُورَةُ الكَافِرُونَ",
+    "shortName": "سُورَةُ الكَافِرُونَ",
+    "englishName": "Al-Kaafiroon",
+    "revelationType": "Meccan",
+    "ayahCount": 6
+  },
+  {
+    "number": 110,
+    "name": "سُورَةُ النَّصۡرِ",
+    "shortName": "سُورَةُ النَّصۡرِ",
+    "englishName": "An-Nasr",
+    "revelationType": "Medinan",
+    "ayahCount": 3
+  },
+  {
+    "number": 111,
+    "name": "سُورَةُ المَسَدِ",
+    "shortName": "سُورَةُ المَسَدِ",
+    "englishName": "Al-Masad",
+    "revelationType": "Meccan",
+    "ayahCount": 5
+  },
+  {
+    "number": 112,
+    "name": "سُورَةُ الإِخۡلَاصِ",
+    "shortName": "سُورَةُ الإِخۡلَاصِ",
+    "englishName": "Al-Ikhlaas",
+    "revelationType": "Meccan",
+    "ayahCount": 4
+  },
+  {
+    "number": 113,
+    "name": "سُورَةُ الفَلَقِ",
+    "shortName": "سُورَةُ الفَلَقِ",
+    "englishName": "Al-Falaq",
+    "revelationType": "Meccan",
+    "ayahCount": 5
+  },
+  {
+    "number": 114,
+    "name": "سُورَةُ النَّاسِ",
+    "shortName": "سُورَةُ النَّاسِ",
+    "englishName": "An-Naas",
+    "revelationType": "Meccan",
+    "ayahCount": 6
+  }
+]

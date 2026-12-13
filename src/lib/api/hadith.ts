@@ -1,45 +1,10 @@
-import { normalizeArabic, stripHtmlTags } from '@/lib/arabic';
+import { normalizeArabic, stripArabicDiacritics, stripHtmlTags } from '@/lib/arabic';
+import {
+  HADITH_COLLECTIONS,
+  type HadithCollectionOption,
+} from '@/lib/api/hadithCatalog';
 import { fetchWithTimeout, getCached, setCached } from '@/lib/api/http';
-import type { HadithSearchResult } from '@/types';
-
-interface FawazEditionConfig {
-  slug: string;
-  bookName: string;
-  defaultGrade: string;
-}
-
-const FAWAZ_EDITIONS: FawazEditionConfig[] = [
-  {
-    slug: 'ara-nawawi1',
-    bookName: 'الأربعون النووية',
-    defaultGrade: 'صحيح',
-  },
-  {
-    slug: 'ara-qudsi1',
-    bookName: 'الأحاديث القدسية',
-    defaultGrade: 'من الأحاديث القدسية المشهورة',
-  },
-  {
-    slug: 'ara-bukhari1',
-    bookName: 'صحيح البخاري',
-    defaultGrade: 'صحيح — أخرجه البخاري',
-  },
-  {
-    slug: 'ara-muslim1',
-    bookName: 'صحيح مسلم',
-    defaultGrade: 'صحيح — أخرجه مسلم',
-  },
-  {
-    slug: 'ara-tirmidhi1',
-    bookName: 'سنن الترمذي',
-    defaultGrade: 'مخرج في سنن الترمذي',
-  },
-  {
-    slug: 'ara-abudawud1',
-    bookName: 'سنن أبي داود',
-    defaultGrade: 'مخرج في سنن أبي داود',
-  },
-];
+import type { HadithMatchMode, HadithSearchResult } from '@/types';
 
 interface FawazRawHadith {
   hadithnumber: number;
@@ -51,6 +16,7 @@ interface FawazRawHadith {
 
 interface IndexedHadith {
   id: string;
+  editionSlug: string;
   text: string;
   normalized: string;
   rawi: string;
@@ -59,21 +25,76 @@ interface IndexedHadith {
   grade: string;
 }
 
+export interface SearchHadithOptions {
+  edition?: string;
+  matchMode?: HadithMatchMode;
+}
+
 const editionCache = new Map<string, IndexedHadith[]>();
 
+const GRADER_TRANSLATIONS: Record<string, string> = {
+  'al-albani': 'الألباني',
+  'muhammad muhyi al-din abdul hamid': 'محمد محيي الدين عبد الحميد',
+  'shuaib al arnaut': 'شعيب الأرناؤوط',
+  'zubair ali zai': 'زبير علي زئي',
+  'darussalam': 'دار السلام',
+};
+
+const GRADE_TRANSLATIONS: Record<string, string> = {
+  'sahih': 'صحيح',
+  'hasan sahih': 'حسن صحيح',
+  'hasan': 'حسن',
+  'daif': 'ضعيف',
+  "da'if": 'ضعيف',
+  'daif jiddan': 'ضعيف جداً',
+  'mawdu': 'موضوع',
+  'munkar': 'منكر',
+  'sahih lighairihi': 'صحيح لغيره',
+  'hasan lighairihi': 'حسن لغيره',
+  'isnaad sahih': 'إسناده صحيح',
+  'isnaad hasan': 'إسناده حسن',
+  'isnad sahih': 'إسناده صحيح',
+  'isnad hasan': 'إسناده حسن',
+  'sahih - bukhari': 'صحيح — أخرجه البخاري',
+  'sahih - muslim': 'صحيح — أخرجه مسلم',
+  'sahih - agreed upon': 'متفق عليه',
+};
+
+function translateGrade(rawGrade: string, rawGrader?: string): string {
+  const gKey = rawGrade.trim().toLowerCase();
+  const translatedGrade = GRADE_TRANSLATIONS[gKey] ?? rawGrade.trim();
+
+  if (!rawGrader) return translatedGrade;
+  const nKey = rawGrader.trim().toLowerCase();
+  const translatedGrader = GRADER_TRANSLATIONS[nKey] ?? rawGrader.trim();
+  return `${translatedGrade} (${translatedGrader})`;
+}
+
 function extractRawiFromText(text: string): string {
-  const clean = text.trim();
-  const match = clean.match(
-    /(?:^|\s)عَنْ\s+([^\n،:«"]{3,55}?)(?=\s+(?:رضي الله|قَالَ|أَنَّ|قَالَتْ|يَقُولُ|:|،))/
-  );
-  if (match?.[1]) {
-    return match[1].replace(/رضي الله عن[هما]*/g, '').trim();
+  const plain = stripArabicDiacritics(text).replace(/\s+/g, ' ').trim();
+  const patterns = [
+    /(?:^|\s)عن\s+([^\n،:«".]{2,55}?)(?=\s+(?:رض[يى]\s+الله|قال|ان|انه|انها|قالت|يقول|يحدث|سأل|سال|:|،))/,
+    /سمعت\s+([^\n،:«".]{2,50}?)(?=\s+(?:رض[يى]\s+الله|على المنبر|يقول|قال))/,
+  ];
+
+  for (const pat of patterns) {
+    const match = plain.match(pat);
+    if (match?.[1]) {
+      const candidate = match[1]
+        .replace(/رض[يى]\s+الله\s+عن[همنا]*/g, '')
+        .replace(/امير المومنين ابي حفص\s*/g, '')
+        .replace(/ام المومنين\s*/g, '')
+        .trim();
+      if (candidate.length >= 2 && candidate.length <= 55) {
+        return candidate;
+      }
+    }
   }
   return 'الصحابي الراوي (في المتن)';
 }
 
 async function loadFawazEdition(
-  cfg: FawazEditionConfig
+  cfg: HadithCollectionOption
 ): Promise<IndexedHadith[]> {
   const existing = editionCache.get(cfg.slug);
   if (existing) return existing;
@@ -81,7 +102,7 @@ async function loadFawazEdition(
   const url = `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${cfg.slug}.min.json`;
   const res = await fetchWithTimeout(url, {}, 12000);
   if (!res.ok) {
-    throw new Error(`فشل تحميل ${cfg.bookName}`);
+    throw new Error(`فشل تحميل ${cfg.name}`);
   }
   const json = await res.json();
   const list = (json?.hadiths ?? []) as FawazRawHadith[];
@@ -89,20 +110,18 @@ async function loadFawazEdition(
   const parsed: IndexedHadith[] = list
     .filter((h) => h.text && h.text.trim().length > 10)
     .map((h) => {
-      const gradeFromObj = h.grades?.find((g) => g.grade)?.grade;
-      const graderName = h.grades?.find((g) => g.name)?.name;
-      const gradeLabel = gradeFromObj
-        ? graderName
-          ? `${gradeFromObj} (${graderName})`
-          : gradeFromObj
+      const gradeEntry = h.grades?.find((g) => g.grade);
+      const gradeLabel = gradeEntry?.grade
+        ? translateGrade(gradeEntry.grade, gradeEntry.name)
         : cfg.defaultGrade;
 
       return {
         id: `${cfg.slug}-${h.hadithnumber}`,
+        editionSlug: cfg.slug,
         text: h.text.trim(),
         normalized: normalizeArabic(h.text),
         rawi: extractRawiFromText(h.text),
-        source: cfg.bookName,
+        source: cfg.name,
         numberOrRef: `رقم ${h.arabicnumber ?? h.hadithnumber}`,
         grade: gradeLabel,
       };
@@ -117,7 +136,7 @@ async function loadFawazEdition(
  */
 async function searchDorarIfConfigured(
   query: string,
-  limit = 10
+  limit = 12
 ): Promise<HadithSearchResult[] | null> {
   const baseUrl = process.env.DORAR_API_URL?.trim().replace(/\/$/, '');
   if (!baseUrl) return null;
@@ -159,87 +178,98 @@ async function searchDorarIfConfigured(
   }
 }
 
+function matchesHadithQuery(
+  normalizedText: string,
+  normQuery: string,
+  tokens: string[],
+  mode: HadithMatchMode
+): boolean {
+  if (mode === 'exact') {
+    return normalizedText.includes(normQuery);
+  }
+  if (mode === 'any') {
+    return tokens.some((t) => normalizedText.includes(t));
+  }
+  return (
+    normalizedText.includes(normQuery) ||
+    (tokens.length > 1 && tokens.every((t) => normalizedText.includes(t)))
+  );
+}
+
+function toSearchResult(h: IndexedHadith): HadithSearchResult {
+  return {
+    id: h.id,
+    text: h.text,
+    rawi: h.rawi,
+    source: h.source,
+    numberOrRef: h.numberOrRef,
+    grade: h.grade,
+    provider: 'hadith-api',
+    providerLabel: 'fawazahmed0/hadith-api',
+    editionSlug: h.editionSlug,
+  };
+}
+
 /**
  * Tier 2: Always-available cloud Hadith search via fawazahmed0/hadith-api (jsDelivr CDN).
  * Ensures authentic, verbatim Arabic texts with narrator, source, number, and grading.
  */
 export async function searchHadith(
   query: string,
-  limit = 12
+  limit = 12,
+  options: SearchHadithOptions = {}
 ): Promise<HadithSearchResult[]> {
   const norm = normalizeArabic(query);
   if (!norm || norm.length < 2) return [];
 
-  const cacheKey = `hadith-search:${norm}:${limit}`;
+  const edition = options.edition?.trim() || 'all';
+  const matchMode: HadithMatchMode = options.matchMode || 'all';
+
+  const cacheKey = `hadith-search:${edition}:${matchMode}:${norm}:${limit}`;
   const cached = getCached<HadithSearchResult[]>(cacheKey);
   if (cached) return cached;
 
-  // Try optional Dorar API first if configured
-  const dorarResults = await searchDorarIfConfigured(query, limit);
-  if (dorarResults && dorarResults.length > 0) {
-    setCached(cacheKey, dorarResults, 600_000);
-    return dorarResults;
+  // Try optional Dorar API first if configured and searching all collections
+  if (edition === 'all') {
+    const dorarResults = await searchDorarIfConfigured(query, limit);
+    if (dorarResults && dorarResults.length > 0) {
+      setCached(cacheKey, dorarResults, 600_000);
+      return dorarResults;
+    }
   }
-
-  // Load core editions (Nawawi + Qudsi + Bukhari + Muslim first for speed & authenticity)
-  const coreEditions = FAWAZ_EDITIONS.slice(0, 4);
-  const loaded = await Promise.allSettled(coreEditions.map(loadFawazEdition));
 
   const tokens = norm.split(' ').filter(Boolean);
   const matches: HadithSearchResult[] = [];
+  const seenIds = new Set<string>();
 
-  for (const result of loaded) {
-    if (result.status !== 'fulfilled') continue;
-    for (const h of result.value) {
-      const exactHit = h.normalized.includes(norm);
-      const allTokensHit =
-        !exactHit &&
-        tokens.length > 1 &&
-        tokens.every((t) => h.normalized.includes(t));
-
-      if (exactHit || allTokensHit) {
-        matches.push({
-          id: h.id,
-          text: h.text,
-          rawi: h.rawi,
-          source: h.source,
-          numberOrRef: h.numberOrRef,
-          grade: h.grade,
-          provider: 'hadith-api',
-          providerLabel: 'fawazahmed0/hadith-api',
-        });
-        if (matches.length >= limit) break;
-      }
-    }
-    if (matches.length >= limit) break;
-  }
-
-  // If still fewer than 5 results, search Tirmidhi & Abu Dawud too
-  if (matches.length < 5) {
-    const sunan = await Promise.allSettled(
-      FAWAZ_EDITIONS.slice(4).map(loadFawazEdition)
-    );
-    for (const result of sunan) {
+  const collectFromEditions = async (configs: HadithCollectionOption[]) => {
+    const loaded = await Promise.allSettled(configs.map(loadFawazEdition));
+    for (const result of loaded) {
       if (result.status !== 'fulfilled') continue;
       for (const h of result.value) {
-        if (
-          h.normalized.includes(norm) ||
-          (tokens.length > 1 && tokens.every((t) => h.normalized.includes(t)))
-        ) {
-          matches.push({
-            id: h.id,
-            text: h.text,
-            rawi: h.rawi,
-            source: h.source,
-            numberOrRef: h.numberOrRef,
-            grade: h.grade,
-            provider: 'hadith-api',
-            providerLabel: 'fawazahmed0/hadith-api',
-          });
+        if (seenIds.has(h.id)) continue;
+        if (matchesHadithQuery(h.normalized, norm, tokens, matchMode)) {
+          seenIds.add(h.id);
+          matches.push(toSearchResult(h));
           if (matches.length >= limit) break;
         }
       }
       if (matches.length >= limit) break;
+    }
+  };
+
+  if (edition !== 'all') {
+    const target = HADITH_COLLECTIONS.find((c) => c.slug === edition);
+    if (target) {
+      await collectFromEditions([target]);
+    }
+  } else {
+    const core = HADITH_COLLECTIONS.filter((c) => c.tier === 'core');
+    await collectFromEditions(core);
+
+    if (matches.length < limit) {
+      const extended = HADITH_COLLECTIONS.filter((c) => c.tier === 'extended');
+      await collectFromEditions(extended);
     }
   }
 

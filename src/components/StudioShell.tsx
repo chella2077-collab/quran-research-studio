@@ -1,15 +1,21 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { BookOpenText, CheckCircle2, PenLine } from 'lucide-react';
+import { BookOpenText, CheckCircle2, PenLine, ScrollText } from 'lucide-react';
 import { QuranSearchPanel } from '@/components/quran/QuranSearchPanel';
 import { TafsirGrid } from '@/components/quran/TafsirGrid';
 import { TafsirViewer } from '@/components/quran/TafsirViewer';
+import { HadithSearchPanel } from '@/components/hadith/HadithSearchPanel';
 import { ResearchEditor } from '@/components/editor/ResearchEditor';
 import type { CitationAttributes } from '@/components/editor/CitationNode';
 import { toArabicDigits } from '@/lib/arabic';
 import { findTafsirById } from '@/lib/api/tafsirCatalog';
-import type { QuranAyahMatch, SurahMeta, TafsirBook } from '@/types';
+import type {
+  HadithSearchResult,
+  QuranAyahMatch,
+  SurahMeta,
+  TafsirBook,
+} from '@/types';
 
 interface StudioShellProps {
   surahs: SurahMeta[];
@@ -17,7 +23,7 @@ interface StudioShellProps {
 }
 
 export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
-  const [activeTab, setActiveTab] = useState<'researcher' | 'editor'>(
+  const [activeTab, setActiveTab] = useState<'researcher' | 'hadith' | 'editor'>(
     'researcher'
   );
   const [selectedAyah, setSelectedAyah] = useState<QuranAyahMatch>(initialAyah);
@@ -98,6 +104,24 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
     [showToast]
   );
 
+  const handleSendHadithToEditor = useCallback(
+    (hadith: HadithSearchResult) => {
+      setPendingInsert({
+        kind: 'hadith',
+        style: 'hadith',
+        text: hadith.text,
+        surahName: '',
+        ayahRange: '',
+        rawi: hadith.rawi,
+        source: `${hadith.source} (${hadith.numberOrRef})`,
+        grade: hadith.grade,
+      });
+      setActiveTab('editor');
+      showToast('تم إرسال الحديث الموثّق إلى محرر الأبحاث');
+    },
+    [showToast]
+  );
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* Top Navigation Bar */}
@@ -125,10 +149,10 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
             </span>
             <div>
               <h1 className="text-base font-bold leading-tight text-ink sm:text-lg">
-                الباحث القرآني ومحرر الأبحاث
+                استوديو الباحث القرآني والحديثي
               </h1>
               <p className="text-[11px] text-ink-muted">
-                القرآن الكريم · التفاسير المصنّفة · الاستدلال الموثّق
+                القرآن الكريم · التفاسير · الباحث الحديثي · محرر الأبحاث
               </p>
             </div>
           </div>
@@ -136,25 +160,38 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
           {/* Primary Tab Switcher */}
           <nav
             aria-label="الأقسام الرئيسية"
-            className="flex w-full items-center gap-1 rounded-2xl border border-parchment-border bg-parchment-deep p-1 sm:w-auto"
+            className="flex w-full flex-wrap items-center gap-1 rounded-2xl border border-parchment-border bg-parchment-deep p-1 sm:w-auto sm:flex-nowrap"
           >
             <button
               type="button"
               onClick={() => setActiveTab('researcher')}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
                 activeTab === 'researcher'
                   ? 'bg-parchment-card text-ink shadow-sm'
                   : 'text-ink-muted hover:text-ink'
               }`}
             >
               <BookOpenText className="h-4 w-4 text-gold" />
-              <span>الباحث والتفسير</span>
+              <span>الباحث القرآني</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('hadith')}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+                activeTab === 'hadith'
+                  ? 'bg-parchment-card text-ink shadow-sm'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <ScrollText className="h-4 w-4 text-olive" />
+              <span>الباحث الحديثي</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('editor')}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
                 activeTab === 'editor'
                   ? 'bg-parchment-card text-ink shadow-sm'
                   : 'text-ink-muted hover:text-ink'
@@ -194,7 +231,12 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
           />
         </div>
 
-        {/* Section 2: Smart Research Editor */}
+        {/* Section 2: Hadith Researcher */}
+        <div className={activeTab === 'hadith' ? 'block' : 'hidden'}>
+          <HadithSearchPanel onSendToEditor={handleSendHadithToEditor} />
+        </div>
+
+        {/* Section 3: Smart Research Editor */}
         <div className={activeTab === 'editor' ? 'block' : 'hidden'}>
           <ResearchEditor
             pendingInsert={pendingInsert}
