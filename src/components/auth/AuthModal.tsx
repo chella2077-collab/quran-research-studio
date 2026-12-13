@@ -272,6 +272,7 @@ export function AuthModal({
                   type="email"
                   required
                   dir="ltr"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
@@ -291,6 +292,7 @@ export function AuthModal({
                   required
                   minLength={6}
                   dir="ltr"
+                  autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"

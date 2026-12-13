@@ -47,8 +47,8 @@ const DEFAULT_DOC: ResearchDocument = {
   title: 'مبحث في أهمية التثبت والاستدلال بالوحيين',
   contentHtml:
     '<p>بسم الله الرحمن الرحيم، والحمد لله رب العالمين. يتيح لك هذا المحرر صياغة الأبحاث الشرعية والعلمية مع إدراج الآيات بالرسم العثماني والأحاديث النبوية الموثقة مباشرة.</p><p>جرّب كتابة الرمز <strong>/</strong> في سطر جديد لإدراج آية قرآنية أو حديث نبوي شريف موثّق.</p>',
-  createdAt: Date.now(),
-  updatedAt: Date.now(),
+  createdAt: 0,
+  updatedAt: 0,
 };
 
 interface ResearchEditorProps {
@@ -413,10 +413,12 @@ export function ResearchEditor({
                   </div>
                   <div className="mt-0.5 text-[10px] text-ink-muted">
                     آخر تعديل:{' '}
-                    {new Date(doc.updatedAt).toLocaleTimeString('ar-EG', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
+                    {hydrated && doc.updatedAt > 0
+                      ? new Date(doc.updatedAt).toLocaleTimeString('ar-EG', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })
+                      : 'الآن'}
                   </div>
                 </button>
 
