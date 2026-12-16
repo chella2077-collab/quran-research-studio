@@ -23,9 +23,11 @@ import { findTafsirById } from '@/lib/api/tafsirCatalog';
 import type {
   HadithSearchResult,
   QuranAyahMatch,
+  SiteTheme,
   SurahMeta,
   TafsirBook,
   UserProfile,
+  UserSettings,
 } from '@/types';
 
 interface StudioShellProps {
@@ -56,8 +58,12 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
   const [docsCount, setDocsCount] = useState(1);
   const [bookmarksCount, setBookmarksCount] = useState(0);
 
-  type SiteTheme = 'parchment' | 'white' | 'cool-blue' | 'cool-green' | 'night';
-  const [siteTheme, setSiteTheme] = useState<SiteTheme>('parchment');
+  const [userSettings, setUserSettings] = useState<UserSettings>({
+    siteTheme: 'parchment',
+    defaultFont: '',
+    defaultTextColor: '',
+  });
+  const siteTheme = userSettings.siteTheme;
 
   const THEME_OPTIONS: {
     id: SiteTheme;
@@ -81,17 +87,65 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
       current === 'cool-green' ||
       current === 'night'
     ) {
-      setSiteTheme(current);
+      setUserSettings((prev) => ({ ...prev, siteTheme: current }));
     }
   }, []);
 
-  const handleChangeTheme = useCallback((nextTheme: SiteTheme) => {
-    setSiteTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-    try {
-      localStorage.setItem('qrs-site-theme', nextTheme);
-    } catch {}
-  }, []);
+  useEffect(() => {
+    if (!user?.id) return;
+    let cancelled = false;
+    fetch('/api/settings')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (cancelled || !json?.settings) return;
+        const loaded = json.settings as UserSettings;
+        setUserSettings((prev) => ({
+          ...prev,
+          ...loaded,
+        }));
+        if (loaded.siteTheme) {
+          document.documentElement.dataset.theme = loaded.siteTheme;
+          try {
+            localStorage.setItem('qrs-site-theme', loaded.siteTheme);
+          } catch {}
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id]);
+
+  const handleUpdateSettings = useCallback(
+    (patch: Partial<UserSettings>) => {
+      setUserSettings((prev) => {
+        const next = { ...prev, ...patch };
+        if (patch.siteTheme) {
+          document.documentElement.dataset.theme = patch.siteTheme;
+          try {
+            localStorage.setItem('qrs-site-theme', patch.siteTheme);
+          } catch {}
+        }
+        return next;
+      });
+
+      if (user) {
+        fetch('/api/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch),
+        }).catch(() => {});
+      }
+    },
+    [user]
+  );
+
+  const handleChangeTheme = useCallback(
+    (nextTheme: SiteTheme) => {
+      handleUpdateSettings({ siteTheme: nextTheme });
+    },
+    [handleUpdateSettings]
+  );
 
   const viewerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -501,6 +555,8 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
               setAuthModalOpen(true);
             }}
             onDocsCountChange={setDocsCount}
+            userSettings={userSettings}
+            onUpdateSettings={handleUpdateSettings}
           />
         </div>
       </main>

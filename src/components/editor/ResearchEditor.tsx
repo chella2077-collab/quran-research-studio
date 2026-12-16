@@ -48,9 +48,10 @@ import {
 } from '@/components/editor/SlashCommandMenu';
 import { toArabicDigits } from '@/lib/arabic';
 import { exportAsDocx, exportAsMarkdown } from '@/lib/exportResearch';
-import type { ResearchDocument, UserProfile } from '@/types';
+import type { ResearchDocument, UserProfile, UserSettings } from '@/types';
 
 const STORAGE_KEY = 'qrs-research-docs-v1';
+const STORAGE_EDITOR_PREFS = 'qrs-editor-prefs-v1';
 
 const DEFAULT_DOC: ResearchDocument = {
   id: 'doc-initial',
@@ -67,6 +68,8 @@ interface ResearchEditorProps {
   user: UserProfile | null;
   onRequestAuth: () => void;
   onDocsCountChange?: (count: number) => void;
+  userSettings?: UserSettings;
+  onUpdateSettings?: (patch: Partial<UserSettings>) => void;
 }
 
 export function ResearchEditor({
@@ -75,6 +78,8 @@ export function ResearchEditor({
   user,
   onRequestAuth,
   onDocsCountChange,
+  userSettings,
+  onUpdateSettings,
 }: ResearchEditorProps) {
   const [docs, setDocs] = useState<ResearchDocument[]>([DEFAULT_DOC]);
   const [activeDocId, setActiveDocId] = useState<string>(DEFAULT_DOC.id);
@@ -88,6 +93,48 @@ export function ResearchEditor({
   const [syncState, setSyncState] = useState<'local' | 'syncing' | 'synced' | 'error'>('local');
   const [fontMenuOpen, setFontMenuOpen] = useState(false);
   const [colorMenuOpen, setColorMenuOpen] = useState(false);
+  const [localDefaultFont, setLocalDefaultFont] = useState('');
+  const [localDefaultColor, setLocalDefaultColor] = useState('');
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_EDITOR_PREFS);
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          defaultFont?: string;
+          defaultTextColor?: string;
+        };
+        if (parsed.defaultFont) setLocalDefaultFont(parsed.defaultFont);
+        if (parsed.defaultTextColor) setLocalDefaultColor(parsed.defaultTextColor);
+      }
+    } catch {}
+  }, []);
+
+  const effectiveDefaultFont = userSettings?.defaultFont || localDefaultFont;
+  const effectiveDefaultColor =
+    userSettings?.defaultTextColor || localDefaultColor;
+
+  const persistEditorPreference = useCallback(
+    (patch: { defaultFont?: string; defaultTextColor?: string }) => {
+      if (patch.defaultFont !== undefined) {
+        setLocalDefaultFont(patch.defaultFont);
+      }
+      if (patch.defaultTextColor !== undefined) {
+        setLocalDefaultColor(patch.defaultTextColor);
+      }
+      try {
+        const prev = JSON.parse(
+          localStorage.getItem(STORAGE_EDITOR_PREFS) || '{}'
+        ) as Record<string, string>;
+        localStorage.setItem(
+          STORAGE_EDITOR_PREFS,
+          JSON.stringify({ ...prev, ...patch })
+        );
+      } catch {}
+      onUpdateSettings?.(patch);
+    },
+    [onUpdateSettings]
+  );
 
   const isLoadingDocRef = useRef(false);
   const docsRef = useRef<ResearchDocument[]>(docs);
@@ -569,9 +616,9 @@ export function ResearchEditor({
             color?: string | null;
           };
           const activeFontObj = EDITOR_FONTS.find(
-            (f) => f.value === activeTextStyle.fontFamily
+            (f) => f.value === (activeTextStyle.fontFamily || effectiveDefaultFont)
           );
-          const activeColor = activeTextStyle.color || '';
+          const activeColor = activeTextStyle.color || effectiveDefaultColor || '';
 
           return (
             <div
@@ -602,10 +649,11 @@ export function ResearchEditor({
                       type="button"
                       onClick={() => {
                         editor.chain().focus().unsetFontFamily().run();
+                        persistEditorPreference({ defaultFont: '' });
                         setFontMenuOpen(false);
                       }}
                       className={`mb-1 flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-right text-xs transition-colors ${
-                        !activeTextStyle.fontFamily
+                        !activeTextStyle.fontFamily && !effectiveDefaultFont
                           ? 'bg-parchment-active font-bold text-ink'
                           : 'text-ink-muted hover:bg-parchment-deep hover:text-ink'
                       }`}
@@ -615,13 +663,16 @@ export function ResearchEditor({
                     </button>
                     <div className="max-h-64 space-y-0.5 overflow-y-auto border-t border-parchment-border/70 pt-1">
                       {EDITOR_FONTS.map((f) => {
-                        const isSelected = activeTextStyle.fontFamily === f.value;
+                        const isSelected =
+                          (activeTextStyle.fontFamily || effectiveDefaultFont) ===
+                          f.value;
                         return (
                           <button
                             key={f.id}
                             type="button"
                             onClick={() => {
                               editor.chain().focus().setFontFamily(f.value).run();
+                              persistEditorPreference({ defaultFont: f.value });
                               setFontMenuOpen(false);
                             }}
                             style={{ fontFamily: f.value }}
@@ -672,6 +723,7 @@ export function ResearchEditor({
                         type="button"
                         onClick={() => {
                           editor.chain().focus().unsetColor().run();
+                          persistEditorPreference({ defaultTextColor: '' });
                           setColorMenuOpen(false);
                         }}
                         className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] hover:bg-parchment-deep hover:text-ink"
@@ -693,6 +745,9 @@ export function ResearchEditor({
                             aria-label={c.label}
                             onClick={() => {
                               editor.chain().focus().setColor(c.value).run();
+                              persistEditorPreference({
+                                defaultTextColor: c.value,
+                              });
                               setColorMenuOpen(false);
                             }}
                             style={{ backgroundColor: c.value }}
@@ -713,6 +768,9 @@ export function ResearchEditor({
                         value={activeColor || '#2B2620'}
                         onChange={(e) => {
                           editor.chain().focus().setColor(e.target.value).run();
+                          persistEditorPreference({
+                            defaultTextColor: e.target.value,
+                          });
                         }}
                         className="h-5 w-7 cursor-pointer border-0 bg-transparent p-0"
                       />
@@ -856,7 +914,13 @@ export function ResearchEditor({
         })()}
 
         {/* Document Paper Sheet */}
-        <div className="print-only-area paper-surface rounded-2xl border border-parchment-border p-6 shadow-paper sm:p-10">
+        <div
+          style={{
+            fontFamily: effectiveDefaultFont || undefined,
+            color: effectiveDefaultColor || undefined,
+          }}
+          className="print-only-area paper-surface rounded-2xl border border-parchment-border p-6 shadow-paper sm:p-10"
+        >
           <input
             type="text"
             value={activeDoc.title}

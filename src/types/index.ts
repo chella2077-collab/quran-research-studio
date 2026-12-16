@@ -71,6 +71,20 @@ export interface ResearchDocument {
   createdAt: number;
 }
 
+export type SiteTheme =
+  | 'parchment'
+  | 'white'
+  | 'cool-blue'
+  | 'cool-green'
+  | 'night';
+
+export interface UserSettings {
+  siteTheme: SiteTheme;
+  defaultFont: string;
+  defaultTextColor: string;
+  editorPreferences?: Record<string, unknown>;
+}
+
 export interface UserProfile {
   id: string;
   email: string;

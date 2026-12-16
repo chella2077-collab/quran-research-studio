@@ -1,6 +1,127 @@
 import type { User } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
-import type { HadithSearchResult, ResearchDocument, UserProfile } from '@/types';
+import type { TashjeerData } from '@/lib/tashjeerLayout';
+import type {
+  HadithSearchResult,
+  ResearchDocument,
+  SiteTheme,
+  UserProfile,
+  UserSettings,
+} from '@/types';
+
+const VALID_THEMES: SiteTheme[] = [
+  'parchment',
+  'white',
+  'cool-blue',
+  'cool-green',
+  'night',
+];
+
+function normalizeSiteTheme(val: unknown): SiteTheme {
+  return typeof val === 'string' && VALID_THEMES.includes(val as SiteTheme)
+    ? (val as SiteTheme)
+    : 'parchment';
+}
+
+function decodeHtmlAttr(raw: string): string {
+  return raw
+    .replace(/&quot;/g, '"')
+    .replace(/&#34;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+export function extractTreesFromHtml(
+  docId: string,
+  contentHtml: string
+): TashjeerData[] {
+  if (!contentHtml) return [];
+  const trees: TashjeerData[] = [];
+  const regex = /data-tashjeer=(?:"([^"]*)"|'([^']*)')/g;
+  let match: RegExpExecArray | null;
+  let idx = 0;
+
+  while ((match = regex.exec(contentHtml)) !== null) {
+    const rawAttr = match[1] ?? match[2] ?? '';
+    if (!rawAttr) continue;
+    try {
+      const decoded = decodeHtmlAttr(rawAttr);
+      const parsed = JSON.parse(decoded) as TashjeerData;
+      if (parsed && typeof parsed === 'object' && parsed.root) {
+        trees.push({
+          ...parsed,
+          id: parsed.id || `${docId}-tree-${idx}`,
+        });
+        idx++;
+      }
+    } catch {
+      // ignore malformed block
+    }
+  }
+  return trees;
+}
+
+export async function syncDocumentTrees(
+  user: User,
+  docId: string,
+  contentHtml: string
+): Promise<void> {
+  const admin = getSupabaseAdmin();
+  const trees = extractTreesFromHtml(docId, contentHtml);
+  const nowIso = new Date().toISOString();
+
+  if (trees.length > 0) {
+    const rows = trees.map((t, idx) => ({
+      id: t.id || `${docId}-tree-${idx}`,
+      user_id: user.id,
+      document_id: docId,
+      title: String(t.title ?? '').slice(0, 200),
+      layout: String(t.layout ?? 'vertical'),
+      node_shape: String(t.nodeShape ?? 'rounded'),
+      color_theme: String(t.colorTheme ?? 'olive'),
+      arrow_mode: String(t.arrowMode ?? 'static'),
+      tree_data: t,
+      updated_at: nowIso,
+    }));
+
+    const { error: upsertErr } = await admin
+      .from('research_trees')
+      .upsert(rows, { onConflict: 'user_id,id' });
+
+    if (upsertErr) {
+      if (isMissingTableError(upsertErr)) return;
+      throw new Error('تعذر حفظ التشجير في قاعدة البيانات.');
+    }
+  }
+
+  // Delete trees that were removed from this document
+  const { data: existingRows, error: listErr } = await admin
+    .from('research_trees')
+    .select('id')
+    .eq('user_id', user.id)
+    .eq('document_id', docId);
+
+  if (listErr) {
+    if (isMissingTableError(listErr)) return;
+    return;
+  }
+
+  const activeIds = new Set(trees.map((t, idx) => t.id || `${docId}-tree-${idx}`));
+  const staleIds = (existingRows ?? [])
+    .map((r) => String(r.id))
+    .filter((id) => !activeIds.has(id));
+
+  if (staleIds.length > 0) {
+    await admin
+      .from('research_trees')
+      .delete()
+      .eq('user_id', user.id)
+      .eq('document_id', docId)
+      .in('id', staleIds);
+  }
+}
 
 function isMissingTableError(error: { code?: string; message?: string } | null): boolean {
   if (!error) return false;
@@ -192,6 +313,8 @@ export async function upsertUserDocument(
     }
     throw new Error('تعذر حفظ البحث في قاعدة البيانات.');
   }
+
+  await syncDocumentTrees(user, sanitized.id, sanitized.contentHtml);
 }
 
 export async function replaceUserDocuments(
@@ -223,6 +346,10 @@ export async function replaceUserDocuments(
       return;
     }
     throw new Error('تعذر مزامنة الأبحاث.');
+  }
+
+  for (const d of docs) {
+    await syncDocumentTrees(user, d.id, d.contentHtml);
   }
 }
 
@@ -312,4 +439,111 @@ export async function syncUserBookmarks(
       throw new Error('تعذر حفظ الأحاديث المفضلة.');
     }
   }
+}
+
+const DEFAULT_SETTINGS: UserSettings = {
+  siteTheme: 'parchment',
+  defaultFont: '',
+  defaultTextColor: '',
+  editorPreferences: {},
+};
+
+export async function getUserSettings(user: User): Promise<UserSettings> {
+  const admin = getSupabaseAdmin();
+  const { data, error } = await admin
+    .from('user_settings')
+    .select('site_theme, default_font, default_text_color, editor_preferences')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    if (isMissingTableError(error)) {
+      const meta = getMetadataObject(user);
+      const raw = meta.qrs_settings as Partial<UserSettings> | undefined;
+      if (raw && typeof raw === 'object') {
+        return {
+          siteTheme: normalizeSiteTheme(raw.siteTheme),
+          defaultFont: typeof raw.defaultFont === 'string' ? raw.defaultFont : '',
+          defaultTextColor:
+            typeof raw.defaultTextColor === 'string' ? raw.defaultTextColor : '',
+          editorPreferences:
+            raw.editorPreferences && typeof raw.editorPreferences === 'object'
+              ? raw.editorPreferences
+              : {},
+        };
+      }
+      return DEFAULT_SETTINGS;
+    }
+    return DEFAULT_SETTINGS;
+  }
+
+  if (!data) {
+    return DEFAULT_SETTINGS;
+  }
+
+  return {
+    siteTheme: normalizeSiteTheme(data.site_theme),
+    defaultFont: String(data.default_font ?? ''),
+    defaultTextColor: String(data.default_text_color ?? ''),
+    editorPreferences:
+      data.editor_preferences && typeof data.editor_preferences === 'object'
+        ? (data.editor_preferences as Record<string, unknown>)
+        : {},
+  };
+}
+
+export async function upsertUserSettings(
+  user: User,
+  patch: Partial<UserSettings>
+): Promise<UserSettings> {
+  const admin = getSupabaseAdmin();
+  const current = await getUserSettings(user);
+
+  const next: UserSettings = {
+    siteTheme:
+      patch.siteTheme !== undefined
+        ? normalizeSiteTheme(patch.siteTheme)
+        : current.siteTheme,
+    defaultFont:
+      patch.defaultFont !== undefined
+        ? String(patch.defaultFont).slice(0, 120)
+        : current.defaultFont,
+    defaultTextColor:
+      patch.defaultTextColor !== undefined
+        ? String(patch.defaultTextColor).slice(0, 40)
+        : current.defaultTextColor,
+    editorPreferences:
+      patch.editorPreferences !== undefined &&
+      typeof patch.editorPreferences === 'object'
+        ? patch.editorPreferences
+        : current.editorPreferences ?? {},
+  };
+
+  const { error } = await admin.from('user_settings').upsert(
+    {
+      user_id: user.id,
+      site_theme: next.siteTheme,
+      default_font: next.defaultFont,
+      default_text_color: next.defaultTextColor,
+      editor_preferences: next.editorPreferences ?? {},
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id' }
+  );
+
+  if (error) {
+    if (isMissingTableError(error)) {
+      const meta = getMetadataObject(user);
+      const { error: metaErr } = await admin.auth.admin.updateUserById(user.id, {
+        user_metadata: { ...meta, qrs_settings: next },
+      });
+      if (metaErr) {
+        throw new Error('تعذر حفظ الإعدادات.');
+      }
+      return next;
+    }
+    throw new Error('تعذر حفظ الإعدادات في قاعدة البيانات.');
+  }
+
+  return next;
 }

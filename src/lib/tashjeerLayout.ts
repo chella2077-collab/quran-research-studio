@@ -24,6 +24,7 @@ export interface TashjeerTreeNode {
 }
 
 export interface TashjeerData {
+  id?: string;
   title: string;
   layout: TashjeerLayout;
   nodeShape: TashjeerNodeShape;
@@ -209,8 +210,13 @@ export function createNodeId(): string {
   return `n-${Math.random().toString(36).slice(2, 8)}-${Date.now().toString(36).slice(-3)}`;
 }
 
+export function createTreeId(): string {
+  return `tree-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
 export function createDefaultTashjeerData(): TashjeerData {
   return {
+    id: createTreeId(),
     title: 'تشجير المسألة العلمية',
     layout: 'vertical',
     nodeShape: 'rounded',

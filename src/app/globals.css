@@ -165,7 +165,7 @@
   direction: rtl;
   text-align: right;
   line-height: 2;
-  color: rgb(var(--fg-main));
+  color: inherit;
   font-size: 1.05rem;
 }
 

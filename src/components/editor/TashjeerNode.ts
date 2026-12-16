@@ -3,6 +3,7 @@ import { ReactNodeViewRenderer } from '@tiptap/react';
 import { TashjeerNodeView } from '@/components/editor/TashjeerNodeView';
 import {
   createDefaultTashjeerData,
+  createTreeId,
   type TashjeerData,
 } from '@/lib/tashjeerLayout';
 
@@ -33,6 +34,7 @@ export const TashjeerNode = Node.create({
             return {
               ...createDefaultTashjeerData(),
               ...parsed,
+              id: parsed.id || createTreeId(),
             };
           } catch {
             return createDefaultTashjeerData();
@@ -63,6 +65,7 @@ export const TashjeerNode = Node.create({
           const data: TashjeerData = {
             ...createDefaultTashjeerData(),
             ...initial,
+            id: initial?.id || createTreeId(),
           };
           return commands.insertContent([
             { type: this.name, attrs: { data } },
