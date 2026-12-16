@@ -416,7 +416,7 @@ export function ResearchEditor({
   return (
     <div className="grid gap-5 lg:grid-cols-[270px_1fr]">
       {/* Documents Sidebar */}
-      <aside className="no-print paper-surface flex flex-col rounded-2xl border border-parchment-border p-4 shadow-paper lg:h-fit lg:sticky lg:top-20">
+      <aside className="no-print paper-surface flex flex-col rounded-2xl border border-parchment-border p-4 shadow-paper transition-[top] duration-200 lg:sticky lg:top-[calc(var(--studio-header-h,64px)+12px)] lg:h-fit">
         <div className="mb-3 flex items-center justify-between border-b border-parchment-border pb-3">
           <div className="flex items-center gap-2">
             <FileText className="h-4 w-4 text-olive" />
@@ -574,7 +574,10 @@ export function ResearchEditor({
           const activeColor = activeTextStyle.color || '';
 
           return (
-            <div className="no-print paper-surface flex flex-wrap items-center gap-1 rounded-2xl border border-parchment-border px-3 py-2 shadow-sm">
+            <div
+              style={{ top: 'calc(var(--studio-header-h, 56px) + 8px)' }}
+              className="no-print sticky z-20 flex flex-wrap items-center gap-1 rounded-2xl border border-parchment-border bg-parchment-card/95 px-3 py-2 shadow-elevated backdrop-blur-md transition-[top] duration-200"
+            >
               {/* Font Family Selector */}
               <div ref={fontMenuRef} className="relative">
                 <button
@@ -812,6 +815,42 @@ export function ResearchEditor({
               >
                 <Redo2 className="h-4 w-4" />
               </ToolbarBtn>
+
+              <span className="mx-1 h-5 w-px bg-parchment-border" />
+
+              {/* Compact Quick-Insert Pills inside Floating Toolbar */}
+              <div className="flex flex-wrap items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => openToolbarSlash('quran')}
+                  title="إدراج آية قرآنية"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-gold/35 bg-gold-soft px-2 text-[11px] font-bold text-ink transition-colors hover:bg-parchment-active"
+                >
+                  <BookOpen className="h-3.5 w-3.5 text-gold" />
+                  <span>آية</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openToolbarSlash('hadith')}
+                  title="إدراج حديث نبوي"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-olive/35 bg-olive-soft px-2 text-[11px] font-bold text-olive-dark transition-colors hover:bg-parchment-active"
+                >
+                  <ScrollText className="h-3.5 w-3.5 text-olive" />
+                  <span>حديث</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSlashFromPos(null);
+                    handleInsertTashjeer();
+                  }}
+                  title="إدراج تشجير علمي"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-parchment-border bg-parchment px-2 text-[11px] font-bold text-ink transition-colors hover:border-olive/50 hover:bg-parchment-active"
+                >
+                  <GitBranch className="h-3.5 w-3.5 text-olive" />
+                  <span>تشجير</span>
+                </button>
+              </div>
             </div>
           );
         })()}

@@ -94,7 +94,36 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
   }, []);
 
   const viewerRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const syncScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled((prev) => {
+        if (!prev && y > 64) return true;
+        if (prev && y < 20) return false;
+        return prev;
+      });
+    };
+    syncScroll();
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    return () => window.removeEventListener('scroll', syncScroll);
+  }, []);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const updateHeight = () => {
+      const h = Math.ceil(el.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--studio-header-h', `${h}px`);
+    };
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -213,15 +242,32 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
   return (
     <div className="flex min-h-screen flex-col">
       {/* Top Navigation Bar */}
-      <header className="no-print sticky top-0 z-30 border-b border-parchment-border bg-parchment/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header
+        ref={headerRef}
+        className={`no-print sticky top-0 z-30 border-b border-parchment-border bg-parchment/95 backdrop-blur-md transition-all duration-200 ${
+          isScrolled ? 'shadow-sm' : ''
+        }`}
+      >
+        <div
+          className={`mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 transition-all duration-200 sm:px-6 ${
+            isScrolled ? 'gap-2 py-1.5' : 'gap-3 py-3'
+          }`}
+        >
           {/* Brand */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-parchment-card text-gold shadow-sm"
+              className={`flex shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-parchment-card text-gold shadow-sm transition-all duration-200 ${
+                isScrolled ? 'h-7 w-7 rounded-lg' : 'h-10 w-10'
+              }`}
               aria-hidden="true"
             >
-              <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
+              <svg
+                viewBox="0 0 32 32"
+                className={`transition-all duration-200 ${
+                  isScrolled ? 'h-4 w-4' : 'h-5 w-5'
+                }`}
+                fill="none"
+              >
                 <path
                   d="M16 4L26 14L16 24L6 14Z"
                   stroke="currentColor"
@@ -236,12 +282,18 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
               </svg>
             </span>
             <div>
-              <h1 className="text-base font-bold leading-tight text-ink sm:text-lg">
+              <h1
+                className={`font-bold leading-tight text-ink transition-all duration-200 ${
+                  isScrolled ? 'text-xs sm:text-sm' : 'text-base sm:text-lg'
+                }`}
+              >
                 استوديو الباحث القرآني والحديثي
               </h1>
-              <p className="text-[11px] text-ink-muted">
-                القرآن الكريم · التفاسير · الباحث الحديثي · محرر الأبحاث
-              </p>
+              {!isScrolled && (
+                <p className="text-[11px] text-ink-muted">
+                  القرآن الكريم · التفاسير · الباحث الحديثي · محرر الأبحاث
+                </p>
+              )}
             </div>
           </div>
 
@@ -253,39 +305,51 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
             <button
               type="button"
               onClick={() => setActiveTab('researcher')}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl font-bold transition-all sm:flex-initial ${
+                isScrolled ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-2 text-xs sm:text-sm'
+              } ${
                 activeTab === 'researcher'
                   ? 'bg-parchment-card text-ink shadow-sm'
                   : 'text-ink-muted hover:text-ink'
               }`}
             >
-              <BookOpenText className="h-4 w-4 text-gold" />
+              <BookOpenText
+                className={`text-gold ${isScrolled ? 'h-3.5 w-3.5' : 'h-4 w-4'}`}
+              />
               <span>الباحث القرآني</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('hadith')}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl font-bold transition-all sm:flex-initial ${
+                isScrolled ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-2 text-xs sm:text-sm'
+              } ${
                 activeTab === 'hadith'
                   ? 'bg-parchment-card text-ink shadow-sm'
                   : 'text-ink-muted hover:text-ink'
               }`}
             >
-              <ScrollText className="h-4 w-4 text-olive" />
+              <ScrollText
+                className={`text-olive ${isScrolled ? 'h-3.5 w-3.5' : 'h-4 w-4'}`}
+              />
               <span>الباحث الحديثي</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('editor')}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all sm:flex-initial sm:text-sm ${
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl font-bold transition-all sm:flex-initial ${
+                isScrolled ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-2 text-xs sm:text-sm'
+              } ${
                 activeTab === 'editor'
                   ? 'bg-parchment-card text-ink shadow-sm'
                   : 'text-ink-muted hover:text-ink'
               }`}
             >
-              <PenLine className="h-4 w-4 text-olive" />
+              <PenLine
+                className={`text-olive ${isScrolled ? 'h-3.5 w-3.5' : 'h-4 w-4'}`}
+              />
               <span>محرر الأبحاث</span>
             </button>
           </nav>
@@ -296,7 +360,9 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
             <div
               role="group"
               aria-label="لون خلفية الموقع"
-              className="flex items-center gap-1 rounded-xl border border-parchment-border bg-parchment-deep p-1"
+              className={`flex items-center gap-1 rounded-xl border border-parchment-border bg-parchment-deep ${
+                isScrolled ? 'p-0.5' : 'p-1'
+              }`}
             >
               {THEME_OPTIONS.map((opt) => {
                 const active = siteTheme === opt.id;
@@ -308,7 +374,9 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
                     title={`خلفية ${opt.label}`}
                     aria-label={`خلفية ${opt.label}`}
                     aria-pressed={active}
-                    className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-all ${
+                    className={`flex items-center gap-1 rounded-lg text-[11px] font-bold transition-all ${
+                      isScrolled ? 'px-1.5 py-0.5' : 'px-2 py-1'
+                    } ${
                       active
                         ? 'bg-parchment-card text-ink shadow-sm ring-1 ring-gold/50'
                         : 'text-ink-muted hover:text-ink'
@@ -321,22 +389,30 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
                         borderColor: opt.ring,
                       }}
                     />
-                    <span className="hidden xl:inline">{opt.label}</span>
+                    {!isScrolled && (
+                      <span className="hidden xl:inline">{opt.label}</span>
+                    )}
                   </button>
                 );
               })}
             </div>
 
             {!authChecked ? (
-              <div className="h-9 w-28 animate-pulse rounded-xl bg-parchment-deep" />
+              <div className="h-8 w-24 animate-pulse rounded-xl bg-parchment-deep" />
             ) : user ? (
               <button
                 type="button"
                 onClick={() => setAccountModalOpen(true)}
-                className="inline-flex items-center gap-2.5 rounded-2xl border border-gold/45 bg-parchment-card px-3 py-1.5 text-right shadow-sm transition-all hover:border-gold hover:bg-gold-soft/50"
+                className={`inline-flex items-center gap-2 rounded-2xl border border-gold/45 bg-parchment-card px-2.5 text-right shadow-sm transition-all hover:border-gold hover:bg-gold-soft/50 ${
+                  isScrolled ? 'py-1' : 'py-1.5'
+                }`}
                 title="إدارة الحساب والأبحاث السحابية"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F4E2F] to-[#8C7032] text-xs font-bold text-[#FAF7F0]">
+                <span
+                  className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#4F4E2F] to-[#8C7032] text-xs font-bold text-[#FAF7F0] ${
+                    isScrolled ? 'h-6 w-6' : 'h-7 w-7'
+                  }`}
+                >
                   {user.fullName.trim().slice(0, 1) || 'ب'}
                 </span>
                 <span className="hidden max-w-[130px] truncate text-xs font-bold text-ink sm:inline">
@@ -352,7 +428,9 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
                     setAuthModalMode('login');
                     setAuthModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-parchment-border bg-parchment-card px-3 py-2 text-xs font-bold text-ink transition-colors hover:bg-parchment-active"
+                  className={`inline-flex items-center gap-1.5 rounded-xl border border-parchment-border bg-parchment-card px-3 text-xs font-bold text-ink transition-colors hover:bg-parchment-active ${
+                    isScrolled ? 'py-1.5' : 'py-2'
+                  }`}
                 >
                   <LogIn className="h-3.5 w-3.5 text-olive" />
                   <span>دخول</span>
@@ -363,7 +441,9 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
                     setAuthModalMode('register');
                     setAuthModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#4F4E2F] to-[#8C7032] px-3.5 py-2 text-xs font-bold text-[#FAF7F0] shadow-sm transition-opacity hover:opacity-95"
+                  className={`inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#4F4E2F] to-[#8C7032] px-3.5 text-xs font-bold text-[#FAF7F0] shadow-sm transition-opacity hover:opacity-95 ${
+                    isScrolled ? 'py-1.5' : 'py-2'
+                  }`}
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#E6C775]" />
                   <span>حساب جديد</span>
