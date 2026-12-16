@@ -102,3 +102,11 @@ create policy "Users can manage own hadith bookmarks"
   for all
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+-- منح الصلاحيات اللازمة لدور الخادم service_role والمستخدمين المسجلين
+grant usage on schema public to anon, authenticated, service_role;
+grant all on table public.profiles to authenticated, service_role;
+grant all on table public.research_documents to authenticated, service_role;
+grant all on table public.research_trees to authenticated, service_role;
+grant all on table public.user_settings to authenticated, service_role;
+grant all on table public.hadith_bookmarks to authenticated, service_role;

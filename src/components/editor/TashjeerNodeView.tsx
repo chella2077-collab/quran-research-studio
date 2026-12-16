@@ -6,12 +6,15 @@ import {
   Check,
   Eye,
   GitBranch,
+  Minimize2,
   Move,
   Pencil,
   Plus,
   RotateCcw,
   Sparkles,
   Trash2,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import {
   addChild,
@@ -110,11 +113,19 @@ export function TashjeerNodeView({
   } | null>(null);
 
   const dragSessionRef = useRef<DragSession | null>(null);
+  const canvasContainerRef = useRef<HTMLDivElement>(null);
   const dataRef = useRef(data);
   dataRef.current = data;
 
+  const scale = Math.min(1.25, Math.max(0.35, Number(data.scale ?? 1) || 1));
+
   const updateData = (updater: (prev: TashjeerData) => TashjeerData) => {
     updateAttributes({ data: updater(dataRef.current) });
+  };
+
+  const setScale = (next: number) => {
+    const clamped = Math.min(1.25, Math.max(0.35, Math.round(next * 100) / 100));
+    updateData((prev) => ({ ...prev, scale: clamped }));
   };
 
   // Ensure selectedNodeId still exists after deletions
@@ -164,8 +175,12 @@ export function TashjeerNodeView({
     const handlePointerMove = (e: PointerEvent) => {
       const session = dragSessionRef.current;
       if (!session) return;
-      const deltaX = e.clientX - session.startClientX;
-      const deltaY = e.clientY - session.startClientY;
+      const currentScale = Math.min(
+        1.25,
+        Math.max(0.35, Number(dataRef.current.scale ?? 1) || 1)
+      );
+      const deltaX = (e.clientX - session.startClientX) / currentScale;
+      const deltaY = (e.clientY - session.startClientY) / currentScale;
 
       if (session.kind === 'node') {
         setDragDelta({
@@ -509,18 +524,103 @@ export function TashjeerNodeView({
                 )}
               </div>
             </div>
+
+            {/* Scale / Fit-to-Page Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-parchment-border/60 pt-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="ml-1 font-bold text-ink-muted">الحجم:</span>
+                <button
+                  type="button"
+                  onClick={() => setScale(scale - 0.1)}
+                  disabled={scale <= 0.35}
+                  title="تصغير التشجير"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-parchment-border bg-parchment-card text-ink hover:bg-parchment-active disabled:opacity-40"
+                >
+                  <ZoomOut className="h-3.5 w-3.5" />
+                </button>
+                <input
+                  type="range"
+                  min={35}
+                  max={125}
+                  step={5}
+                  value={Math.round(scale * 100)}
+                  onChange={(e) => setScale(Number(e.target.value) / 100)}
+                  aria-label="نسبة حجم التشجير"
+                  className="h-1.5 w-24 cursor-pointer accent-olive sm:w-32"
+                />
+                <button
+                  type="button"
+                  onClick={() => setScale(scale + 0.1)}
+                  disabled={scale >= 1.25}
+                  title="تكبير التشجير"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-parchment-border bg-parchment-card text-ink hover:bg-parchment-active disabled:opacity-40"
+                >
+                  <ZoomIn className="h-3.5 w-3.5" />
+                </button>
+                <span className="min-w-[38px] text-center font-mono text-[11px] font-bold text-ink">
+                  {Math.round(scale * 100)}%
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const container = canvasContainerRef.current;
+                    if (!container) return;
+                    const availableWidth = Math.max(260, container.clientWidth - 28);
+                    const fitScale = Math.min(
+                      1,
+                      Math.max(
+                        0.35,
+                        Math.floor((availableWidth / computed.width) * 100) / 100
+                      )
+                    );
+                    setScale(fitScale);
+                  }}
+                  title="تصغير تلقائي ليناسب عرض صفحة البحث"
+                  className="inline-flex items-center gap-1 rounded-lg border border-olive/35 bg-olive-soft px-2.5 py-1 text-[11px] font-bold text-olive-dark hover:bg-parchment-active"
+                >
+                  <Minimize2 className="h-3 w-3" />
+                  <span>ملاءمة الصفحة</span>
+                </button>
+
+                {Math.abs(scale - 1) > 0.01 && (
+                  <button
+                    type="button"
+                    onClick={() => setScale(1)}
+                    className="rounded-lg border border-parchment-border bg-parchment-card px-2 py-1 text-[11px] font-bold text-ink-muted hover:text-ink"
+                  >
+                    100%
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         )}
 
         {/* Interactive Tree Canvas */}
-        <div className="overflow-x-auto bg-parchment/30 p-3">
+        <div
+          ref={canvasContainerRef}
+          className="overflow-x-auto bg-parchment/30 p-3"
+        >
           <div
             className="relative mx-auto"
             style={{
-              width: `${computed.width}px`,
-              height: `${computed.height}px`,
+              width: `${Math.ceil(computed.width * scale)}px`,
+              height: `${Math.ceil(computed.height * scale)}px`,
             }}
           >
+            <div
+              dir="ltr"
+              className="absolute left-0 top-0"
+              style={{
+                width: `${computed.width}px`,
+                height: `${computed.height}px`,
+                transform: `scale(${scale})`,
+                transformOrigin: 'top left',
+              }}
+            >
             {/* SVG Arrows Layer */}
             <svg
               width={computed.width}
@@ -616,6 +716,7 @@ export function TashjeerNodeView({
               return (
                 <div
                   key={tNode.id}
+                  dir="rtl"
                   onPointerDown={(e) => {
                     if (!editMode || isEditingInline) return;
                     const target = e.target as HTMLElement;
@@ -731,6 +832,7 @@ export function TashjeerNodeView({
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
 

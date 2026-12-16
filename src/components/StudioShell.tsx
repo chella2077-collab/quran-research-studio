@@ -98,6 +98,42 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (cancelled || !json?.settings) return;
+        if (json.exists === false) {
+          let localTheme: SiteTheme = 'parchment';
+          let localFont = '';
+          let localColor = '';
+          try {
+            const t = localStorage.getItem('qrs-site-theme') as SiteTheme | null;
+            if (
+              t === 'parchment' ||
+              t === 'white' ||
+              t === 'cool-blue' ||
+              t === 'cool-green' ||
+              t === 'night'
+            ) {
+              localTheme = t;
+            }
+            const rawPrefs = localStorage.getItem('qrs-editor-prefs-v1');
+            if (rawPrefs) {
+              const p = JSON.parse(rawPrefs) as {
+                defaultFont?: string;
+                defaultTextColor?: string;
+              };
+              if (p.defaultFont) localFont = p.defaultFont;
+              if (p.defaultTextColor) localColor = p.defaultTextColor;
+            }
+          } catch {}
+          fetch('/api/settings', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              siteTheme: localTheme,
+              defaultFont: localFont,
+              defaultTextColor: localColor,
+            }),
+          }).catch(() => {});
+          return;
+        }
         const loaded = json.settings as UserSettings;
         setUserSettings((prev) => ({
           ...prev,

@@ -138,6 +138,8 @@ export function ResearchEditor({
 
   const isLoadingDocRef = useRef(false);
   const docsRef = useRef<ResearchDocument[]>(docs);
+  const activeDocIdRef = useRef<string>(activeDocId);
+  activeDocIdRef.current = activeDocId;
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fontMenuRef = useRef<HTMLDivElement>(null);
   const colorMenuRef = useRef<HTMLDivElement>(null);
@@ -181,6 +183,9 @@ export function ResearchEditor({
     },
     [user]
   );
+
+  const scheduleCloudSaveRef = useRef(scheduleCloudSave);
+  scheduleCloudSaveRef.current = scheduleCloudSave;
 
   // Load documents from localStorage on mount
   useEffect(() => {
@@ -227,11 +232,12 @@ export function ResearchEditor({
         } else {
           // Seed cloud with current local docs so nothing is lost
           const localSeed = docsRef.current;
-          await fetch('/api/research', {
+          const putRes = await fetch('/api/research', {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ documents: localSeed }),
           });
+          if (!putRes.ok) throw new Error('failed');
           if (!cancelled) setSyncState('synced');
         }
       } catch {
@@ -274,10 +280,11 @@ export function ResearchEditor({
       const html = ed.getHTML();
 
       setDocs((prev) => {
+        const currentId = activeDocIdRef.current;
         const now = Date.now();
         let changedDoc: ResearchDocument | null = null;
         const updated = prev.map((d) => {
-          if (d.id === activeDocId) {
+          if (d.id === currentId) {
             changedDoc = { ...d, contentHtml: html, updatedAt: now };
             return changedDoc;
           }
@@ -289,7 +296,7 @@ export function ResearchEditor({
           // ignore
         }
         if (changedDoc) {
-          scheduleCloudSave(changedDoc);
+          scheduleCloudSaveRef.current(changedDoc);
         }
         return updated;
       });
@@ -958,6 +965,15 @@ export function ResearchEditor({
                     ? 'تعذر الحفظ السحابي (محفوظ محلياً)'
                     : 'محفوظ سحابياً في حسابك'}
                 </span>
+                {syncState === 'error' && (
+                  <button
+                    type="button"
+                    onClick={() => scheduleCloudSave(activeDoc)}
+                    className="rounded-md border border-parchment-border bg-parchment-card px-2 py-0.5 text-[11px] font-bold text-ink hover:bg-parchment-active"
+                  >
+                    إعادة المحاولة
+                  </button>
+                )}
               </>
             ) : (
               <>

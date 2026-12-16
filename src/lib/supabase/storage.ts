@@ -448,7 +448,9 @@ const DEFAULT_SETTINGS: UserSettings = {
   editorPreferences: {},
 };
 
-export async function getUserSettings(user: User): Promise<UserSettings> {
+export async function getUserSettingsWithStatus(
+  user: User
+): Promise<{ settings: UserSettings; exists: boolean }> {
   const admin = getSupabaseAdmin();
   const { data, error } = await admin
     .from('user_settings')
@@ -462,34 +464,45 @@ export async function getUserSettings(user: User): Promise<UserSettings> {
       const raw = meta.qrs_settings as Partial<UserSettings> | undefined;
       if (raw && typeof raw === 'object') {
         return {
-          siteTheme: normalizeSiteTheme(raw.siteTheme),
-          defaultFont: typeof raw.defaultFont === 'string' ? raw.defaultFont : '',
-          defaultTextColor:
-            typeof raw.defaultTextColor === 'string' ? raw.defaultTextColor : '',
-          editorPreferences:
-            raw.editorPreferences && typeof raw.editorPreferences === 'object'
-              ? raw.editorPreferences
-              : {},
+          exists: true,
+          settings: {
+            siteTheme: normalizeSiteTheme(raw.siteTheme),
+            defaultFont: typeof raw.defaultFont === 'string' ? raw.defaultFont : '',
+            defaultTextColor:
+              typeof raw.defaultTextColor === 'string' ? raw.defaultTextColor : '',
+            editorPreferences:
+              raw.editorPreferences && typeof raw.editorPreferences === 'object'
+                ? raw.editorPreferences
+                : {},
+          },
         };
       }
-      return DEFAULT_SETTINGS;
+      return { settings: DEFAULT_SETTINGS, exists: false };
     }
-    return DEFAULT_SETTINGS;
+    throw new Error('تعذر جلب الإعدادات من قاعدة البيانات.');
   }
 
   if (!data) {
-    return DEFAULT_SETTINGS;
+    return { settings: DEFAULT_SETTINGS, exists: false };
   }
 
   return {
-    siteTheme: normalizeSiteTheme(data.site_theme),
-    defaultFont: String(data.default_font ?? ''),
-    defaultTextColor: String(data.default_text_color ?? ''),
-    editorPreferences:
-      data.editor_preferences && typeof data.editor_preferences === 'object'
-        ? (data.editor_preferences as Record<string, unknown>)
-        : {},
+    exists: true,
+    settings: {
+      siteTheme: normalizeSiteTheme(data.site_theme),
+      defaultFont: String(data.default_font ?? ''),
+      defaultTextColor: String(data.default_text_color ?? ''),
+      editorPreferences:
+        data.editor_preferences && typeof data.editor_preferences === 'object'
+          ? (data.editor_preferences as Record<string, unknown>)
+          : {},
+    },
   };
+}
+
+export async function getUserSettings(user: User): Promise<UserSettings> {
+  const { settings } = await getUserSettingsWithStatus(user);
+  return settings;
 }
 
 export async function upsertUserSettings(
@@ -497,7 +510,12 @@ export async function upsertUserSettings(
   patch: Partial<UserSettings>
 ): Promise<UserSettings> {
   const admin = getSupabaseAdmin();
-  const current = await getUserSettings(user);
+  let current = DEFAULT_SETTINGS;
+  try {
+    current = await getUserSettings(user);
+  } catch {
+    current = DEFAULT_SETTINGS;
+  }
 
   const next: UserSettings = {
     siteTheme:

@@ -32,6 +32,7 @@ export interface TashjeerData {
   customColor?: string;
   arrowMode: TashjeerArrowMode;
   animatedFlow?: boolean;
+  scale?: number;
   root: TashjeerTreeNode;
 }
 
@@ -223,6 +224,7 @@ export function createDefaultTashjeerData(): TashjeerData {
     colorTheme: 'olive',
     arrowMode: 'static',
     animatedFlow: false,
+    scale: 1,
     root: {
       id: 'root-1',
       label: 'المسألة الرئيسية',

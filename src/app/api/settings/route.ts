@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resolveSessionUser, setSessionCookies } from '@/lib/supabase/server';
-import { getUserSettings, upsertUserSettings } from '@/lib/supabase/storage';
+import {
+  getUserSettingsWithStatus,
+  upsertUserSettings,
+} from '@/lib/supabase/storage';
 import type { SiteTheme, UserSettings } from '@/types';
 
 const VALID_THEMES: SiteTheme[] = [
@@ -21,8 +24,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const settings = await getUserSettings(user);
-    const res = NextResponse.json({ settings });
+    const { settings, exists } = await getUserSettingsWithStatus(user);
+    const res = NextResponse.json({ settings, exists });
     if (refreshedSession) {
       setSessionCookies(res, refreshedSession, request);
     }
