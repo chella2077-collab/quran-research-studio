@@ -8,6 +8,7 @@ import {
   ShadingType,
   TextRun,
 } from 'docx';
+import { treeToOutlineLines, type TashjeerData } from '@/lib/tashjeerLayout';
 
 export function exportAsMarkdown(title: string, html: string): void {
   const parser = new DOMParser();
@@ -22,6 +23,21 @@ export function exportAsMarkdown(title: string, html: string): void {
     }
 
     const el = node as HTMLElement;
+    const tashjeerRaw = el.getAttribute('data-tashjeer');
+    if (tashjeerRaw) {
+      try {
+        const parsed = JSON.parse(tashjeerRaw) as TashjeerData;
+        lines.push(`### ${parsed.title || 'تشجير علمي'}`);
+        if (parsed.root) {
+          lines.push(...treeToOutlineLines(parsed.root));
+        }
+        lines.push('');
+      } catch {
+        // ignore invalid tashjeer json
+      }
+      return;
+    }
+
     const citationKind = el.getAttribute('data-citation-kind');
 
     if (citationKind === 'quran') {
@@ -71,6 +87,93 @@ export function exportAsMarkdown(title: string, html: string): void {
   triggerDownload(blob, `${sanitizeFilename(title)}.md`);
 }
 
+function cssColorToHex(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  const hexMatch = /^#([0-9a-fA-F]{6})$/.exec(trimmed);
+  if (hexMatch) return hexMatch[1].toUpperCase();
+  const shortHex = /^#([0-9a-fA-F]{3})$/.exec(trimmed);
+  if (shortHex) {
+    const [r, g, b] = shortHex[1].split('');
+    return `${r}${r}${g}${g}${b}${b}`.toUpperCase();
+  }
+  const rgbMatch = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i.exec(trimmed);
+  if (rgbMatch) {
+    const toHex = (n: string) =>
+      Math.max(0, Math.min(255, Number(n)))
+        .toString(16)
+        .padStart(2, '0')
+        .toUpperCase();
+    return `${toHex(rgbMatch[1])}${toHex(rgbMatch[2])}${toHex(rgbMatch[3])}`;
+  }
+  return undefined;
+}
+
+function extractCleanFontName(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const parts = raw
+    .split(',')
+    .map((p) => p.replace(/["']/g, '').trim())
+    .filter((p) => p && !p.startsWith('var(') && p !== 'sans-serif' && p !== 'serif');
+  return parts[0] || undefined;
+}
+
+interface InlineRunStyle {
+  bold?: boolean;
+  italics?: boolean;
+  underline?: boolean;
+  font?: string;
+  color?: string;
+}
+
+function collectTextRuns(
+  node: ChildNode,
+  inherited: InlineRunStyle,
+  size: number
+): TextRun[] {
+  if (node.nodeType === Node.TEXT_NODE) {
+    const txt = node.textContent ?? '';
+    if (!txt) return [];
+    return [
+      new TextRun({
+        text: txt,
+        rightToLeft: true,
+        size,
+        bold: inherited.bold,
+        italics: inherited.italics,
+        underline: inherited.underline ? {} : undefined,
+        font: inherited.font,
+        color: inherited.color,
+      }),
+    ];
+  }
+
+  if (node.nodeType !== Node.ELEMENT_NODE) return [];
+  const el = node as HTMLElement;
+  const tag = el.tagName.toLowerCase();
+
+  if (tag === 'br') {
+    return [new TextRun({ break: 1 })];
+  }
+
+  const nextStyle: InlineRunStyle = { ...inherited };
+  if (tag === 'strong' || tag === 'b') nextStyle.bold = true;
+  if (tag === 'em' || tag === 'i') nextStyle.italics = true;
+  if (tag === 'u') nextStyle.underline = true;
+
+  const font = extractCleanFontName(el.style?.fontFamily);
+  if (font) nextStyle.font = font;
+
+  const colorHex = cssColorToHex(el.style?.color);
+  if (colorHex) nextStyle.color = colorHex;
+
+  const runs: TextRun[] = [];
+  el.childNodes.forEach((child) => {
+    runs.push(...collectTextRuns(child, nextStyle, size));
+  });
+  return runs;
+}
+
 export async function exportAsDocx(title: string, html: string): Promise<void> {
   const parser = new DOMParser();
   const parsed = parser.parseFromString(html, 'text/html');
@@ -101,6 +204,66 @@ export async function exportAsDocx(title: string, html: string): Promise<void> {
     }
 
     const el = node as HTMLElement;
+    const tashjeerRaw = el.getAttribute('data-tashjeer');
+    if (tashjeerRaw) {
+      try {
+        const parsedTree = JSON.parse(tashjeerRaw) as TashjeerData;
+        children.push(
+          new Paragraph({
+            bidirectional: true,
+            alignment: AlignmentType.RIGHT,
+            shading: { type: ShadingType.CLEAR, fill: 'F3EFE6', color: 'auto' },
+            border: {
+              right: { style: BorderStyle.SINGLE, size: 16, color: '6B6A42' },
+            },
+            spacing: { before: 180, after: 80 },
+            children: [
+              new TextRun({
+                text: parsedTree.title || 'تشجير علمي',
+                bold: true,
+                rightToLeft: true,
+                font: 'Tajawal',
+                size: 26,
+                color: '2B2620',
+              }),
+            ],
+          })
+        );
+
+        if (parsedTree.root) {
+          const outline = treeToOutlineLines(parsedTree.root);
+          outline.forEach((line, idx) => {
+            children.push(
+              new Paragraph({
+                bidirectional: true,
+                alignment: AlignmentType.RIGHT,
+                shading: {
+                  type: ShadingType.CLEAR,
+                  fill: 'FAF7F0',
+                  color: 'auto',
+                },
+                spacing: {
+                  after: idx === outline.length - 1 ? 180 : 60,
+                },
+                children: [
+                  new TextRun({
+                    text: line,
+                    rightToLeft: true,
+                    font: 'Tajawal',
+                    size: 22,
+                    color: '2B2620',
+                  }),
+                ],
+              })
+            );
+          });
+        }
+      } catch {
+        // ignore malformed tashjeer json
+      }
+      return;
+    }
+
     const citationKind = el.getAttribute('data-citation-kind');
 
     if (citationKind === 'quran') {
@@ -203,9 +366,13 @@ export async function exportAsDocx(title: string, html: string): Promise<void> {
     if (!content) return;
 
     if (tag === 'h1' || tag === 'h2' || tag === 'h3') {
+      const runs = collectTextRuns(
+        el,
+        { bold: true },
+        tag === 'h1' ? 32 : tag === 'h2' ? 28 : 24
+      );
       children.push(
         new Paragraph({
-          text: content,
           heading:
             tag === 'h1'
               ? HeadingLevel.HEADING_1
@@ -215,39 +382,33 @@ export async function exportAsDocx(title: string, html: string): Promise<void> {
           bidirectional: true,
           alignment: AlignmentType.RIGHT,
           spacing: { before: 220, after: 120 },
+          children: runs,
         })
       );
     } else if (tag === 'ul' || tag === 'ol') {
       el.querySelectorAll('li').forEach((li, idx) => {
         const prefix = tag === 'ol' ? `${idx + 1}. ` : '• ';
+        const liRuns = collectTextRuns(li, {}, 24);
         children.push(
           new Paragraph({
             bidirectional: true,
             alignment: AlignmentType.RIGHT,
             spacing: { after: 90 },
             children: [
-              new TextRun({
-                text: `${prefix}${li.textContent?.trim() ?? ''}`,
-                rightToLeft: true,
-                size: 24,
-              }),
+              new TextRun({ text: prefix, rightToLeft: true, size: 24 }),
+              ...liRuns,
             ],
           })
         );
       });
     } else {
+      const runs = collectTextRuns(el, {}, 24);
       children.push(
         new Paragraph({
           bidirectional: true,
           alignment: AlignmentType.RIGHT,
           spacing: { after: 160 },
-          children: [
-            new TextRun({
-              text: content,
-              rightToLeft: true,
-              size: 24,
-            }),
-          ],
+          children: runs,
         })
       );
     }

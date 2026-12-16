@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  GitBranch,
   Loader2,
   ScrollText,
   Search,
@@ -22,6 +23,7 @@ interface SlashCommandMenuProps {
   position: { top: number; left: number };
   onClose: () => void;
   onInsert: (attrs: CitationAttributes) => void;
+  onInsertTashjeer: () => void;
 }
 
 export function SlashCommandMenu({
@@ -30,6 +32,7 @@ export function SlashCommandMenu({
   position,
   onClose,
   onInsert,
+  onInsertTashjeer,
 }: SlashCommandMenuProps) {
   const [mode, setMode] = useState<SlashMenuMode>(initialMode);
   const [rootIndex, setRootIndex] = useState(0);
@@ -83,12 +86,17 @@ export function SlashCommandMenu({
         return;
       }
       if (mode === 'root') {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (e.key === 'ArrowDown') {
           e.preventDefault();
-          setRootIndex((i) => (i === 0 ? 1 : 0));
+          setRootIndex((i) => (i + 1) % 3);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setRootIndex((i) => (i + 2) % 3);
         } else if (e.key === 'Enter') {
           e.preventDefault();
-          setMode(rootIndex === 0 ? 'quran' : 'hadith');
+          if (rootIndex === 0) setMode('quran');
+          else if (rootIndex === 1) setMode('hadith');
+          else onInsertTashjeer();
         }
       }
     };
@@ -98,7 +106,7 @@ export function SlashCommandMenu({
       document.removeEventListener('mousedown', onOutside);
       window.removeEventListener('keydown', onKey);
     };
-  }, [open, mode, rootIndex, onClose]);
+  }, [open, mode, rootIndex, onClose, onInsertTashjeer]);
 
   // Live search inside popup
   useEffect(() => {
@@ -264,6 +272,26 @@ export function SlashCommandMenu({
               <div className="text-sm font-bold text-ink">حديث</div>
               <div className="text-xs text-ink-muted">
                 البحث عن حديث شريف وإدراجه بالراوي والدرجة
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={onInsertTashjeer}
+            className={`mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-right transition-colors ${
+              rootIndex === 2
+                ? 'bg-parchment-active text-ink'
+                : 'hover:bg-parchment-deep'
+            }`}
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-olive-soft text-olive">
+              <GitBranch className="h-4 w-4" />
+            </span>
+            <div>
+              <div className="text-sm font-bold text-ink">تشجير</div>
+              <div className="text-xs text-ink-muted">
+                بناء شجرة علمية وتخصيص شكلها ولونها وأسهمها
               </div>
             </div>
           </button>

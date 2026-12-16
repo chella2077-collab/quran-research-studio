@@ -98,7 +98,7 @@ export function AuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
@@ -118,7 +118,7 @@ export function AuthModal({
         </button>
 
         {/* Decorative Scholarly Panel */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#2B2620] via-[#3A3724] to-[#4F4E2F] p-4 pl-12 text-parchment-card sm:p-6 md:pl-6">
+        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#2B2620] via-[#3A3724] to-[#4F4E2F] p-4 pl-12 text-[#FAF7F0] sm:p-6 md:pl-6">
           {/* Subtle Gold Geometric Ornament */}
           <svg
             viewBox="0 0 200 200"
@@ -153,7 +153,7 @@ export function AuthModal({
             </div>
           </div>
 
-          <ul className="relative mt-6 hidden space-y-3 border-t border-white/15 pt-5 text-xs text-parchment-deep/95 md:block">
+          <ul className="relative mt-6 hidden space-y-3 border-t border-white/15 pt-5 text-xs text-[#EAE4D7]/95 md:block">
             <li className="flex items-start gap-2.5">
               <Cloud className="mt-0.5 h-4 w-4 shrink-0 text-[#E6C775]" />
               <span>مزامنة تلقائية لجميع مسوداتك وأبحاثك عبر Supabase.</span>
@@ -316,7 +316,7 @@ export function AuthModal({
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#4F4E2F] via-[#6B6A42] to-[#8C7032] px-5 py-3 text-sm font-bold text-parchment-card shadow-paper transition-all hover:opacity-95 disabled:opacity-60"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#4F4E2F] via-[#6B6A42] to-[#8C7032] px-5 py-3 text-sm font-bold text-[#FAF7F0] shadow-paper transition-all hover:opacity-95 disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>

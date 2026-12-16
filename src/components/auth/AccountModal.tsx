@@ -106,7 +106,7 @@ export function AccountModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="account-modal-title"
@@ -116,11 +116,11 @@ export function AccountModal({
     >
       <div className="paper-surface relative my-auto w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl border border-gold/40 shadow-elevated sm:rounded-3xl">
         {/* Top Scholarly Banner */}
-        <div className="relative bg-gradient-to-l from-[#2B2620] via-[#3A3724] to-[#4F4E2F] px-5 py-4 pl-12 text-parchment-card sm:px-6 sm:py-5">
+        <div className="relative bg-gradient-to-l from-[#2B2620] via-[#3A3724] to-[#4F4E2F] px-5 py-4 pl-12 text-[#FAF7F0] sm:px-6 sm:py-5">
           <button
             type="button"
             onClick={onClose}
-            className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-parchment-card hover:bg-white/20"
+            className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-[#FAF7F0] hover:bg-white/20"
             aria-label="إغلاق"
           >
             <X className="h-4 w-4" />
@@ -134,7 +134,7 @@ export function AccountModal({
               <h2 id="account-modal-title" className="truncate text-lg font-bold">
                 {user.fullName}
               </h2>
-              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-parchment-deep/90">
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-[#EAE4D7]/90">
                 <Mail className="h-3.5 w-3.5 text-[#E6C775]" />
                 <span dir="ltr" className="truncate">
                   {user.email}

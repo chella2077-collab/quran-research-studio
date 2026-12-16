@@ -11,11 +11,13 @@ import CharacterCount from '@tiptap/extension-character-count';
 import {
   Bold,
   BookOpen,
+  ChevronDown,
   Cloud,
   CloudOff,
   Download,
   FilePlus,
   FileText,
+  GitBranch,
   Heading1,
   Heading2,
   Highlighter,
@@ -26,12 +28,20 @@ import {
   Printer,
   Quote,
   Redo2,
+  RotateCcw,
   ScrollText,
   Trash2,
+  Type,
   Underline as UnderlineIcon,
   Undo2,
 } from 'lucide-react';
 import { CitationNode, type CitationAttributes } from '@/components/editor/CitationNode';
+import { TashjeerNode } from '@/components/editor/TashjeerNode';
+import {
+  EDITOR_FONTS,
+  EDITOR_TEXT_COLORS,
+  TextStyleMark,
+} from '@/components/editor/TextStyleExtensions';
 import {
   SlashCommandMenu,
   type SlashMenuMode,
@@ -76,10 +86,28 @@ export function ResearchEditor({
   const [slashFromPos, setSlashFromPos] = useState<number | null>(null);
   const [exportingDocx, setExportingDocx] = useState(false);
   const [syncState, setSyncState] = useState<'local' | 'syncing' | 'synced' | 'error'>('local');
+  const [fontMenuOpen, setFontMenuOpen] = useState(false);
+  const [colorMenuOpen, setColorMenuOpen] = useState(false);
 
   const isLoadingDocRef = useRef(false);
   const docsRef = useRef<ResearchDocument[]>(docs);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fontMenuRef = useRef<HTMLDivElement>(null);
+  const colorMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (fontMenuRef.current && !fontMenuRef.current.contains(target)) {
+        setFontMenuOpen(false);
+      }
+      if (colorMenuRef.current && !colorMenuRef.current.contains(target)) {
+        setColorMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, []);
 
   useEffect(() => {
     docsRef.current = docs;
@@ -180,16 +208,18 @@ export function ResearchEditor({
       }),
       Underline,
       Highlight,
+      TextStyleMark,
       TextAlign.configure({
         types: ['heading', 'paragraph'],
         defaultAlignment: 'right',
       }),
       Placeholder.configure({
         placeholder:
-          'ابدأ كتابة بحثك هنا... أو اكتب / لإدراج آية قرآنية أو حديث شريف موثّق',
+          'ابدأ كتابة بحثك هنا... أو اكتب / لإدراج آية أو حديث أو تشجير علمي',
       }),
       CharacterCount,
       CitationNode,
+      TashjeerNode,
     ],
     content: activeDoc.contentHtml,
     onUpdate: ({ editor: ed }) => {
@@ -354,6 +384,17 @@ export function ResearchEditor({
     [editor, slashFromPos]
   );
 
+  const handleInsertTashjeer = useCallback(() => {
+    if (!editor) return;
+    const chain = editor.chain().focus();
+    if (slashFromPos !== null) {
+      chain.deleteRange({ from: slashFromPos, to: slashFromPos + 1 });
+    }
+    chain.insertTashjeer().run();
+    setSlashOpen(false);
+    setSlashFromPos(null);
+  }, [editor, slashFromPos]);
+
   const handleExportDocx = async () => {
     if (!editor) return;
     setExportingDocx(true);
@@ -439,7 +480,7 @@ export function ResearchEditor({
 
         <div className="mt-4 rounded-xl border border-parchment-border bg-parchment p-3 text-xs leading-relaxed text-ink-muted">
           <div className="mb-1 font-bold text-ink">تلميح الإدراج السريع:</div>
-          اكتب الرمز <kbd className="rounded bg-parchment-active px-1.5 py-0.5 font-mono text-ink">/</kbd> داخل النص لتنبثق قائمة إدراج الآيات والأحاديث الموثّقة بجانب المؤشر.
+          اكتب الرمز <kbd className="rounded bg-parchment-active px-1.5 py-0.5 font-mono text-ink">/</kbd> داخل النص لتنبثق قائمة إدراج الآيات والأحاديث والتشجير بجانب المؤشر.
         </div>
 
         {!user && (
@@ -476,6 +517,18 @@ export function ResearchEditor({
               <ScrollText className="h-3.5 w-3.5 text-olive" />
               <span>إدراج حديث (/)</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSlashFromPos(null);
+                handleInsertTashjeer();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-parchment-border bg-parchment px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-olive/50 hover:bg-parchment-active"
+            >
+              <GitBranch className="h-3.5 w-3.5 text-olive" />
+              <span>إدراج تشجير (/)</span>
+            </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -510,102 +563,258 @@ export function ResearchEditor({
         </div>
 
         {/* Rich Text Formatting Toolbar */}
-        {editor && (
-          <div className="no-print paper-surface flex flex-wrap items-center gap-1 rounded-2xl border border-parchment-border px-3 py-2 shadow-sm">
-            <ToolbarBtn
-              active={editor.isActive('heading', { level: 1 })}
-              onClick={() =>
-                editor.chain().focus().toggleHeading({ level: 1 }).run()
-              }
-              title="عنوان رئيسي"
-            >
-              <Heading1 className="h-4 w-4" />
-            </ToolbarBtn>
-            <ToolbarBtn
-              active={editor.isActive('heading', { level: 2 })}
-              onClick={() =>
-                editor.chain().focus().toggleHeading({ level: 2 }).run()
-              }
-              title="عنوان فرعي"
-            >
-              <Heading2 className="h-4 w-4" />
-            </ToolbarBtn>
+        {editor && (() => {
+          const activeTextStyle = editor.getAttributes('textStyle') as {
+            fontFamily?: string | null;
+            color?: string | null;
+          };
+          const activeFontObj = EDITOR_FONTS.find(
+            (f) => f.value === activeTextStyle.fontFamily
+          );
+          const activeColor = activeTextStyle.color || '';
 
-            <span className="mx-1 h-5 w-px bg-parchment-border" />
+          return (
+            <div className="no-print paper-surface flex flex-wrap items-center gap-1 rounded-2xl border border-parchment-border px-3 py-2 shadow-sm">
+              {/* Font Family Selector */}
+              <div ref={fontMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFontMenuOpen((v) => !v);
+                    setColorMenuOpen(false);
+                  }}
+                  title="نوع الخط"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-parchment-border bg-parchment px-2.5 text-xs font-bold text-ink transition-colors hover:bg-parchment-active"
+                >
+                  <Type className="h-3.5 w-3.5 text-olive" />
+                  <span className="max-w-[115px] truncate">
+                    {activeFontObj ? activeFontObj.label : 'نوع الخط'}
+                  </span>
+                  <ChevronDown className="h-3.5 w-3.5 text-ink-muted" />
+                </button>
 
-            <ToolbarBtn
-              active={editor.isActive('bold')}
-              onClick={() => editor.chain().focus().toggleBold().run()}
-              title="عريض"
-            >
-              <Bold className="h-4 w-4" />
-            </ToolbarBtn>
-            <ToolbarBtn
-              active={editor.isActive('italic')}
-              onClick={() => editor.chain().focus().toggleItalic().run()}
-              title="مائل"
-            >
-              <Italic className="h-4 w-4" />
-            </ToolbarBtn>
-            <ToolbarBtn
-              active={editor.isActive('underline')}
-              onClick={() => editor.chain().focus().toggleUnderline().run()}
-              title="تسطير"
-            >
-              <UnderlineIcon className="h-4 w-4" />
-            </ToolbarBtn>
-            <ToolbarBtn
-              active={editor.isActive('highlight')}
-              onClick={() => editor.chain().focus().toggleHighlight().run()}
-              title="تمييز"
-            >
-              <Highlighter className="h-4 w-4" />
-            </ToolbarBtn>
+                {fontMenuOpen && (
+                  <div className="paper-surface absolute right-0 z-40 mt-1.5 w-60 overflow-hidden rounded-xl border border-parchment-border p-1.5 shadow-elevated">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        editor.chain().focus().unsetFontFamily().run();
+                        setFontMenuOpen(false);
+                      }}
+                      className={`mb-1 flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-right text-xs transition-colors ${
+                        !activeTextStyle.fontFamily
+                          ? 'bg-parchment-active font-bold text-ink'
+                          : 'text-ink-muted hover:bg-parchment-deep hover:text-ink'
+                      }`}
+                    >
+                      <span>الخط الافتراضي (Tajawal)</span>
+                      <RotateCcw className="h-3 w-3" />
+                    </button>
+                    <div className="max-h-64 space-y-0.5 overflow-y-auto border-t border-parchment-border/70 pt-1">
+                      {EDITOR_FONTS.map((f) => {
+                        const isSelected = activeTextStyle.fontFamily === f.value;
+                        return (
+                          <button
+                            key={f.id}
+                            type="button"
+                            onClick={() => {
+                              editor.chain().focus().setFontFamily(f.value).run();
+                              setFontMenuOpen(false);
+                            }}
+                            style={{ fontFamily: f.value }}
+                            className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-right text-sm transition-colors ${
+                              isSelected
+                                ? 'bg-parchment-active font-bold text-ink'
+                                : 'text-ink hover:bg-parchment-deep'
+                            }`}
+                          >
+                            <span>{f.label}</span>
+                            <span className="text-xs text-ink-muted">أبجد</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
 
-            <span className="mx-1 h-5 w-px bg-parchment-border" />
+              {/* Text Color Picker */}
+              <div ref={colorMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setColorMenuOpen((v) => !v);
+                    setFontMenuOpen(false);
+                  }}
+                  title="لون الخط"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-parchment-border bg-parchment px-2 text-xs font-bold text-ink transition-colors hover:bg-parchment-active"
+                >
+                  <span className="flex flex-col items-center leading-none">
+                    <span className="text-xs font-extrabold">A</span>
+                    <span
+                      className="mt-0.5 h-1 w-4 rounded-full"
+                      style={{
+                        backgroundColor: activeColor || 'rgb(var(--fg-main))',
+                      }}
+                    />
+                  </span>
+                  <ChevronDown className="h-3 w-3 text-ink-muted" />
+                </button>
 
-            <ToolbarBtn
-              active={editor.isActive('bulletList')}
-              onClick={() => editor.chain().focus().toggleBulletList().run()}
-              title="قائمة نقطية"
-            >
-              <List className="h-4 w-4" />
-            </ToolbarBtn>
-            <ToolbarBtn
-              active={editor.isActive('orderedList')}
-              onClick={() => editor.chain().focus().toggleOrderedList().run()}
-              title="قائمة مرقمة"
-            >
-              <ListOrdered className="h-4 w-4" />
-            </ToolbarBtn>
-            <ToolbarBtn
-              active={editor.isActive('blockquote')}
-              onClick={() => editor.chain().focus().toggleBlockquote().run()}
-              title="اقتباس"
-            >
-              <Quote className="h-4 w-4" />
-            </ToolbarBtn>
+                {colorMenuOpen && (
+                  <div className="paper-surface absolute right-0 z-40 mt-1.5 w-60 rounded-xl border border-parchment-border p-3 shadow-elevated">
+                    <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-ink-muted">
+                      <span>لون الخط</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          editor.chain().focus().unsetColor().run();
+                          setColorMenuOpen(false);
+                        }}
+                        className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] hover:bg-parchment-deep hover:text-ink"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        <span>افتراضي</span>
+                      </button>
+                    </div>
 
-            <span className="mx-1 h-5 w-px bg-parchment-border" />
+                    <div className="grid grid-cols-8 gap-1.5">
+                      {EDITOR_TEXT_COLORS.map((c) => {
+                        const isSelected =
+                          activeColor.toLowerCase() === c.value.toLowerCase();
+                        return (
+                          <button
+                            key={c.value}
+                            type="button"
+                            title={c.label}
+                            aria-label={c.label}
+                            onClick={() => {
+                              editor.chain().focus().setColor(c.value).run();
+                              setColorMenuOpen(false);
+                            }}
+                            style={{ backgroundColor: c.value }}
+                            className={`h-6 w-6 rounded-full border transition-transform ${
+                              isSelected
+                                ? 'scale-110 border-gold ring-2 ring-gold/40'
+                                : 'border-parchment-border hover:scale-110'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
 
-            <ToolbarBtn
-              active={false}
-              disabled={!editor.can().undo()}
-              onClick={() => editor.chain().focus().undo().run()}
-              title="تراجع"
-            >
-              <Undo2 className="h-4 w-4" />
-            </ToolbarBtn>
-            <ToolbarBtn
-              active={false}
-              disabled={!editor.can().redo()}
-              onClick={() => editor.chain().focus().redo().run()}
-              title="إعادة"
-            >
-              <Redo2 className="h-4 w-4" />
-            </ToolbarBtn>
-          </div>
-        )}
+                    <label className="mt-2.5 flex cursor-pointer items-center justify-between rounded-lg border border-parchment-border bg-parchment px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-parchment-active">
+                      <span>اختيار لون مخصص</span>
+                      <input
+                        type="color"
+                        value={activeColor || '#2B2620'}
+                        onChange={(e) => {
+                          editor.chain().focus().setColor(e.target.value).run();
+                        }}
+                        className="h-5 w-7 cursor-pointer border-0 bg-transparent p-0"
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+
+              <span className="mx-1 h-5 w-px bg-parchment-border" />
+
+              <ToolbarBtn
+                active={editor.isActive('heading', { level: 1 })}
+                onClick={() =>
+                  editor.chain().focus().toggleHeading({ level: 1 }).run()
+                }
+                title="عنوان رئيسي"
+              >
+                <Heading1 className="h-4 w-4" />
+              </ToolbarBtn>
+              <ToolbarBtn
+                active={editor.isActive('heading', { level: 2 })}
+                onClick={() =>
+                  editor.chain().focus().toggleHeading({ level: 2 }).run()
+                }
+                title="عنوان فرعي"
+              >
+                <Heading2 className="h-4 w-4" />
+              </ToolbarBtn>
+
+              <span className="mx-1 h-5 w-px bg-parchment-border" />
+
+              <ToolbarBtn
+                active={editor.isActive('bold')}
+                onClick={() => editor.chain().focus().toggleBold().run()}
+                title="عريض"
+              >
+                <Bold className="h-4 w-4" />
+              </ToolbarBtn>
+              <ToolbarBtn
+                active={editor.isActive('italic')}
+                onClick={() => editor.chain().focus().toggleItalic().run()}
+                title="مائل"
+              >
+                <Italic className="h-4 w-4" />
+              </ToolbarBtn>
+              <ToolbarBtn
+                active={editor.isActive('underline')}
+                onClick={() => editor.chain().focus().toggleUnderline().run()}
+                title="تسطير"
+              >
+                <UnderlineIcon className="h-4 w-4" />
+              </ToolbarBtn>
+              <ToolbarBtn
+                active={editor.isActive('highlight')}
+                onClick={() => editor.chain().focus().toggleHighlight().run()}
+                title="تمييز"
+              >
+                <Highlighter className="h-4 w-4" />
+              </ToolbarBtn>
+
+              <span className="mx-1 h-5 w-px bg-parchment-border" />
+
+              <ToolbarBtn
+                active={editor.isActive('bulletList')}
+                onClick={() => editor.chain().focus().toggleBulletList().run()}
+                title="قائمة نقطية"
+              >
+                <List className="h-4 w-4" />
+              </ToolbarBtn>
+              <ToolbarBtn
+                active={editor.isActive('orderedList')}
+                onClick={() => editor.chain().focus().toggleOrderedList().run()}
+                title="قائمة مرقمة"
+              >
+                <ListOrdered className="h-4 w-4" />
+              </ToolbarBtn>
+              <ToolbarBtn
+                active={editor.isActive('blockquote')}
+                onClick={() => editor.chain().focus().toggleBlockquote().run()}
+                title="اقتباس"
+              >
+                <Quote className="h-4 w-4" />
+              </ToolbarBtn>
+
+              <span className="mx-1 h-5 w-px bg-parchment-border" />
+
+              <ToolbarBtn
+                active={false}
+                disabled={!editor.can().undo()}
+                onClick={() => editor.chain().focus().undo().run()}
+                title="تراجع"
+              >
+                <Undo2 className="h-4 w-4" />
+              </ToolbarBtn>
+              <ToolbarBtn
+                active={false}
+                disabled={!editor.can().redo()}
+                onClick={() => editor.chain().focus().redo().run()}
+                title="إعادة"
+              >
+                <Redo2 className="h-4 w-4" />
+              </ToolbarBtn>
+            </div>
+          );
+        })()}
 
         {/* Document Paper Sheet */}
         <div className="print-only-area paper-surface rounded-2xl border border-parchment-border p-6 shadow-paper sm:p-10">
@@ -664,6 +873,7 @@ export function ResearchEditor({
         position={slashPos}
         onClose={() => setSlashOpen(false)}
         onInsert={handleSlashInsert}
+        onInsertTashjeer={handleInsertTashjeer}
       />
     </div>
   );

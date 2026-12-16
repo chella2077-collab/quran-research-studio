@@ -56,6 +56,43 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
   const [docsCount, setDocsCount] = useState(1);
   const [bookmarksCount, setBookmarksCount] = useState(0);
 
+  type SiteTheme = 'parchment' | 'white' | 'cool-blue' | 'cool-green' | 'night';
+  const [siteTheme, setSiteTheme] = useState<SiteTheme>('parchment');
+
+  const THEME_OPTIONS: {
+    id: SiteTheme;
+    label: string;
+    swatch: string;
+    ring: string;
+  }[] = [
+    { id: 'white', label: 'بيضاء', swatch: '#FFFFFF', ring: '#CBD5E1' },
+    { id: 'cool-blue', label: 'زرقاء باردة', swatch: '#DCEAF7', ring: '#7AA7D1' },
+    { id: 'cool-green', label: 'خضراء باردة', swatch: '#DDF0E7', ring: '#6AB095' },
+    { id: 'night', label: 'ليلية', swatch: '#141923', ring: '#64748B' },
+    { id: 'parchment', label: 'ورقي', swatch: '#F3EFE6', ring: '#C7B898' },
+  ];
+
+  useEffect(() => {
+    const current = document.documentElement.dataset.theme as SiteTheme | undefined;
+    if (
+      current === 'parchment' ||
+      current === 'white' ||
+      current === 'cool-blue' ||
+      current === 'cool-green' ||
+      current === 'night'
+    ) {
+      setSiteTheme(current);
+    }
+  }, []);
+
+  const handleChangeTheme = useCallback((nextTheme: SiteTheme) => {
+    setSiteTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem('qrs-site-theme', nextTheme);
+    } catch {}
+  }, []);
+
   const viewerRef = useRef<HTMLDivElement>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -253,8 +290,43 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
             </button>
           </nav>
 
-          {/* Account Controls */}
-          <div className="flex items-center gap-2">
+          {/* Theme & Account Controls */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Site Background Theme Selector */}
+            <div
+              role="group"
+              aria-label="لون خلفية الموقع"
+              className="flex items-center gap-1 rounded-xl border border-parchment-border bg-parchment-deep p-1"
+            >
+              {THEME_OPTIONS.map((opt) => {
+                const active = siteTheme === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleChangeTheme(opt.id)}
+                    title={`خلفية ${opt.label}`}
+                    aria-label={`خلفية ${opt.label}`}
+                    aria-pressed={active}
+                    className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-all ${
+                      active
+                        ? 'bg-parchment-card text-ink shadow-sm ring-1 ring-gold/50'
+                        : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    <span
+                      className="h-3.5 w-3.5 shrink-0 rounded-full border"
+                      style={{
+                        backgroundColor: opt.swatch,
+                        borderColor: opt.ring,
+                      }}
+                    />
+                    <span className="hidden xl:inline">{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             {!authChecked ? (
               <div className="h-9 w-28 animate-pulse rounded-xl bg-parchment-deep" />
             ) : user ? (
@@ -264,7 +336,7 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
                 className="inline-flex items-center gap-2.5 rounded-2xl border border-gold/45 bg-parchment-card px-3 py-1.5 text-right shadow-sm transition-all hover:border-gold hover:bg-gold-soft/50"
                 title="إدارة الحساب والأبحاث السحابية"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F4E2F] to-[#8C7032] text-xs font-bold text-parchment-card">
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F4E2F] to-[#8C7032] text-xs font-bold text-[#FAF7F0]">
                   {user.fullName.trim().slice(0, 1) || 'ب'}
                 </span>
                 <span className="hidden max-w-[130px] truncate text-xs font-bold text-ink sm:inline">
@@ -291,7 +363,7 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
                     setAuthModalMode('register');
                     setAuthModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#4F4E2F] to-[#8C7032] px-3.5 py-2 text-xs font-bold text-parchment-card shadow-sm transition-opacity hover:opacity-95"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#4F4E2F] to-[#8C7032] px-3.5 py-2 text-xs font-bold text-[#FAF7F0] shadow-sm transition-opacity hover:opacity-95"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#E6C775]" />
                   <span>حساب جديد</span>
