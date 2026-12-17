@@ -78,6 +78,21 @@ export const EDITOR_TEXT_COLORS: { label: string; value: string }[] = [
   { label: 'أبيض (للوضع الليلي)', value: '#F8FAFC' },
 ];
 
+export const EDITOR_HIGHLIGHT_COLORS: { label: string; value: string }[] = [
+  { label: 'أصفر باستيل', value: '#FEF08A' },
+  { label: 'برتقالي خوخي', value: '#FED7AA' },
+  { label: 'ذهبي ناعم', value: '#FDE68A' },
+  { label: 'وردي باستيل', value: '#FBCFE8' },
+  { label: 'مرجاني ناعم', value: '#FECACA' },
+  { label: 'أخضر نعناعي', value: '#A7F3D0' },
+  { label: 'أخضر ليموني', value: '#D9F99D' },
+  { label: 'أزرق سماوي', value: '#BAE6FD' },
+  { label: 'فيروزي ناعم', value: '#99F6E4' },
+  { label: 'بنفسجي باستيل', value: '#E9D5FF' },
+  { label: 'ليلكي ناعم', value: '#C7D2FE' },
+  { label: 'رملي تراثي', value: '#F4EDDA' },
+];
+
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
     textStyle: {

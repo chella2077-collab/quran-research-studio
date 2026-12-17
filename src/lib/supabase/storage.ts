@@ -1,5 +1,11 @@
 import type { User } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
+import {
+  combineDocumentContent,
+  type ResearchSection,
+  type SectionColor,
+  type SectionLevel,
+} from '@/lib/researchSections';
 import type { TashjeerData } from '@/lib/tashjeerLayout';
 import type {
   HadithSearchResult,
@@ -116,6 +122,112 @@ export async function syncDocumentTrees(
   if (staleIds.length > 0) {
     await admin
       .from('research_trees')
+      .delete()
+      .eq('user_id', user.id)
+      .eq('document_id', docId)
+      .in('id', staleIds);
+  }
+}
+
+function getHtmlAttrValue(attrsStr: string, attrName: string): string {
+  const re = new RegExp(
+    `${attrName}=(?:"([^"]*)"|'([^']*)')`,
+    'i'
+  );
+  const m = re.exec(attrsStr);
+  if (!m) return '';
+  return decodeHtmlAttr(m[1] ?? m[2] ?? '');
+}
+
+export function extractSectionsFromHtml(
+  docId: string,
+  contentHtml: string
+): { mainHtml: string; sections: ResearchSection[] } {
+  if (!contentHtml) return { mainHtml: '<p></p>', sections: [] };
+  const sections: ResearchSection[] = [];
+  const sectionRe = /<section\b([^>]*)>([\s\S]*?)<\/section>/gi;
+  let idx = 0;
+
+  const mainHtml = contentHtml.replace(sectionRe, (fullMatch, attrsStr: string, innerHtml: string) => {
+    if (getHtmlAttrValue(attrsStr, 'data-research-section') !== 'true') {
+      return fullMatch;
+    }
+    const rawLevel = Number(getHtmlAttrValue(attrsStr, 'data-section-level') || 0);
+    const level: SectionLevel = rawLevel === 2 ? 2 : rawLevel === 1 ? 1 : 0;
+    const rawColor = (getHtmlAttrValue(attrsStr, 'data-section-color') || 'default') as SectionColor;
+    const customColor = getHtmlAttrValue(attrsStr, 'data-section-custom-color') || undefined;
+    const id = getHtmlAttrValue(attrsStr, 'data-section-id') || `${docId}-sec-${idx}`;
+    const title = getHtmlAttrValue(attrsStr, 'data-section-title') || '';
+    sections.push({
+      id,
+      title,
+      level,
+      color: rawColor,
+      customColor,
+      contentHtml: innerHtml || '<p></p>',
+    });
+    idx++;
+    return '';
+  });
+
+  return {
+    mainHtml: mainHtml.trim() || '<p></p>',
+    sections,
+  };
+}
+
+export async function syncDocumentSections(
+  user: User,
+  docId: string,
+  contentHtml: string
+): Promise<void> {
+  const admin = getSupabaseAdmin();
+  const { sections } = extractSectionsFromHtml(docId, contentHtml);
+  const nowIso = new Date().toISOString();
+
+  if (sections.length > 0) {
+    const rows = sections.map((sec, idx) => ({
+      id: sec.id,
+      user_id: user.id,
+      document_id: docId,
+      title: String(sec.title ?? '').slice(0, 200),
+      level: sec.level,
+      color: String(sec.color ?? 'default'),
+      custom_color: String(sec.customColor ?? ''),
+      position: idx,
+      content_html: sec.contentHtml || '<p></p>',
+      updated_at: nowIso,
+    }));
+
+    const { error: upsertErr } = await admin
+      .from('research_sections')
+      .upsert(rows, { onConflict: 'user_id,id' });
+
+    if (upsertErr) {
+      if (isMissingTableError(upsertErr)) return;
+      throw new Error('تعذر حفظ أقسام وفروع البحث في قاعدة البيانات.');
+    }
+  }
+
+  const { data: existingRows, error: listErr } = await admin
+    .from('research_sections')
+    .select('id')
+    .eq('user_id', user.id)
+    .eq('document_id', docId);
+
+  if (listErr) {
+    if (isMissingTableError(listErr)) return;
+    return;
+  }
+
+  const activeIds = new Set(sections.map((s) => s.id));
+  const staleIds = (existingRows ?? [])
+    .map((r) => String(r.id))
+    .filter((id) => !activeIds.has(id));
+
+  if (staleIds.length > 0) {
+    await admin
+      .from('research_sections')
       .delete()
       .eq('user_id', user.id)
       .eq('document_id', docId)
@@ -264,6 +376,45 @@ export async function listUserDocuments(user: User): Promise<ResearchDocument[]>
     }
   }
 
+  // Reconstruct structured sections (أصول وفروع) from dedicated research_sections table
+  const { data: secRows, error: secErr } = await admin
+    .from('research_sections')
+    .select(
+      'id, document_id, title, level, color, custom_color, position, content_html'
+    )
+    .eq('user_id', user.id)
+    .order('position', { ascending: true });
+
+  if (!secErr && Array.isArray(secRows) && secRows.length > 0) {
+    const byDoc = new Map<string, ResearchSection[]>();
+    for (const r of secRows) {
+      const docId = String(r.document_id ?? '');
+      if (!docId) continue;
+      const rawLevel = Number(r.level ?? 0);
+      const level: SectionLevel = rawLevel === 2 ? 2 : rawLevel === 1 ? 1 : 0;
+      const list = byDoc.get(docId) ?? [];
+      list.push({
+        id: String(r.id),
+        title: String(r.title ?? ''),
+        level,
+        color: String(r.color || 'default') as SectionColor,
+        customColor: r.custom_color ? String(r.custom_color) : undefined,
+        contentHtml: String(r.content_html ?? '<p></p>'),
+      });
+      byDoc.set(docId, list);
+    }
+
+    return rows.map((doc) => {
+      const dbSections = byDoc.get(doc.id);
+      if (!dbSections || dbSections.length === 0) return doc;
+      const { mainHtml } = extractSectionsFromHtml(doc.id, doc.contentHtml);
+      return {
+        ...doc,
+        contentHtml: combineDocumentContent(mainHtml, dbSections),
+      };
+    });
+  }
+
   return rows;
 }
 
@@ -315,6 +466,7 @@ export async function upsertUserDocument(
   }
 
   await syncDocumentTrees(user, sanitized.id, sanitized.contentHtml);
+  await syncDocumentSections(user, sanitized.id, sanitized.contentHtml);
 }
 
 export async function replaceUserDocuments(
@@ -350,6 +502,7 @@ export async function replaceUserDocuments(
 
   for (const d of docs) {
     await syncDocumentTrees(user, d.id, d.contentHtml);
+    await syncDocumentSections(user, d.id, d.contentHtml);
   }
 }
 

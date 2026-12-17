@@ -40,6 +40,7 @@ import { CitationNode, type CitationAttributes } from '@/components/editor/Citat
 import { TashjeerNode } from '@/components/editor/TashjeerNode';
 import {
   EDITOR_FONTS,
+  EDITOR_HIGHLIGHT_COLORS,
   EDITOR_TEXT_COLORS,
   TextStyleMark,
 } from '@/components/editor/TextStyleExtensions';
@@ -111,6 +112,7 @@ export function ResearchEditor({
   >('local');
   const [fontMenuOpen, setFontMenuOpen] = useState(false);
   const [colorMenuOpen, setColorMenuOpen] = useState(false);
+  const [highlightMenuOpen, setHighlightMenuOpen] = useState(false);
   const [localDefaultFont, setLocalDefaultFont] = useState('');
   const [localDefaultColor, setLocalDefaultColor] = useState('');
 
@@ -168,6 +170,7 @@ export function ResearchEditor({
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fontMenuRef = useRef<HTMLDivElement>(null);
   const colorMenuRef = useRef<HTMLDivElement>(null);
+  const highlightMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onOutside = (e: MouseEvent) => {
@@ -177,6 +180,12 @@ export function ResearchEditor({
       }
       if (colorMenuRef.current && !colorMenuRef.current.contains(target)) {
         setColorMenuOpen(false);
+      }
+      if (
+        highlightMenuRef.current &&
+        !highlightMenuRef.current.contains(target)
+      ) {
+        setHighlightMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', onOutside);
@@ -252,7 +261,7 @@ export function ResearchEditor({
         heading: { levels: [1, 2, 3] },
       }),
       Underline,
-      Highlight,
+      Highlight.configure({ multicolor: true }),
       TextStyleMark,
       TextAlign.configure({
         types: ['heading', 'paragraph'],
@@ -826,6 +835,10 @@ export function ResearchEditor({
             const activeColor =
               activeTextStyle.color || effectiveDefaultColor || '';
 
+            const activeHighlightColor =
+              (targetEditor.getAttributes('highlight') as { color?: string })
+                ?.color || '';
+
             const bump = () => setToolbarTick((t) => t + 1);
 
             return (
@@ -840,6 +853,7 @@ export function ResearchEditor({
                     onClick={() => {
                       setFontMenuOpen((v) => !v);
                       setColorMenuOpen(false);
+                      setHighlightMenuOpen(false);
                     }}
                     title="نوع الخط"
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-parchment-border bg-parchment px-2.5 text-xs font-bold text-ink transition-colors hover:bg-parchment-active"
@@ -917,6 +931,7 @@ export function ResearchEditor({
                     onClick={() => {
                       setColorMenuOpen((v) => !v);
                       setFontMenuOpen(false);
+                      setHighlightMenuOpen(false);
                     }}
                     title="لون الخط"
                     className="inline-flex h-8 items-center gap-1 rounded-lg border border-parchment-border bg-parchment px-2 text-xs font-bold text-ink transition-colors hover:bg-parchment-active"
@@ -1071,16 +1086,108 @@ export function ResearchEditor({
                 >
                   <UnderlineIcon className="h-4 w-4" />
                 </ToolbarBtn>
-                <ToolbarBtn
-                  active={targetEditor.isActive('highlight')}
-                  onClick={() => {
-                    targetEditor.chain().focus().toggleHighlight().run();
-                    bump();
-                  }}
-                  title="تمييز"
-                >
-                  <Highlighter className="h-4 w-4" />
-                </ToolbarBtn>
+                {/* Pastel Highlighter Marker Picker */}
+                <div ref={highlightMenuRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHighlightMenuOpen((v) => !v);
+                      setFontMenuOpen(false);
+                      setColorMenuOpen(false);
+                    }}
+                    title="أقلام التظليل الباستيل (تلوين خلفية الكتابة)"
+                    className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs font-bold transition-colors ${
+                      targetEditor.isActive('highlight')
+                        ? 'border-gold bg-parchment-active text-ink shadow-sm'
+                        : 'border-parchment-border bg-parchment text-ink hover:bg-parchment-active'
+                    }`}
+                  >
+                    <span className="flex flex-col items-center leading-none">
+                      <Highlighter className="h-3.5 w-3.5" />
+                      <span
+                        className="mt-0.5 h-1 w-4 rounded-full border border-black/10"
+                        style={{
+                          backgroundColor: activeHighlightColor || '#FEF08A',
+                        }}
+                      />
+                    </span>
+                    <ChevronDown className="h-3 w-3 text-ink-muted" />
+                  </button>
+
+                  {highlightMenuOpen && (
+                    <div className="paper-surface absolute right-0 z-40 mt-1.5 w-64 rounded-xl border border-parchment-border p-3 shadow-elevated">
+                      <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-ink-muted">
+                        <span>قلم تظليل الكتابة</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            targetEditor
+                              .chain()
+                              .focus()
+                              .unsetHighlight()
+                              .run();
+                            setHighlightMenuOpen(false);
+                            bump();
+                          }}
+                          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] hover:bg-parchment-deep hover:text-ink"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          <span>إزالة التظليل</span>
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {EDITOR_HIGHLIGHT_COLORS.map((h) => {
+                          const isSelected =
+                            activeHighlightColor.toLowerCase() ===
+                            h.value.toLowerCase();
+                          return (
+                            <button
+                              key={h.value}
+                              type="button"
+                              title={h.label}
+                              aria-label={h.label}
+                              onClick={() => {
+                                targetEditor
+                                  .chain()
+                                  .focus()
+                                  .setHighlight({ color: h.value })
+                                  .run();
+                                setHighlightMenuOpen(false);
+                                bump();
+                              }}
+                              style={{ backgroundColor: h.value }}
+                              className={`flex h-7 items-center justify-center rounded-lg border text-[10px] font-bold text-[#181D26] shadow-sm transition-transform ${
+                                isSelected
+                                  ? 'scale-105 border-ink ring-2 ring-gold/50'
+                                  : 'border-black/10 hover:scale-105'
+                              }`}
+                            >
+                              أبجد
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <label className="mt-2.5 flex cursor-pointer items-center justify-between rounded-lg border border-parchment-border bg-parchment px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-parchment-active">
+                        <span>لون تظليل مخصص</span>
+                        <input
+                          type="color"
+                          value={activeHighlightColor || '#FEF08A'}
+                          onChange={(e) => {
+                            targetEditor
+                              .chain()
+                              .focus()
+                              .setHighlight({ color: e.target.value })
+                              .run();
+                            bump();
+                          }}
+                          className="h-5 w-7 cursor-pointer border-0 bg-transparent p-0"
+                        />
+                      </label>
+                    </div>
+                  )}
+                </div>
 
                 <span className="mx-1 h-5 w-px bg-parchment-border" />
 

@@ -142,6 +142,7 @@ interface InlineRunStyle {
   underline?: boolean;
   font?: string;
   color?: string;
+  highlightFill?: string;
 }
 
 function collectTextRuns(
@@ -162,6 +163,9 @@ function collectTextRuns(
         underline: inherited.underline ? {} : undefined,
         font: inherited.font,
         color: inherited.color,
+        shading: inherited.highlightFill
+          ? { type: ShadingType.CLEAR, fill: inherited.highlightFill, color: 'auto' }
+          : undefined,
       }),
     ];
   }
@@ -178,6 +182,14 @@ function collectTextRuns(
   if (tag === 'strong' || tag === 'b') nextStyle.bold = true;
   if (tag === 'em' || tag === 'i') nextStyle.italics = true;
   if (tag === 'u') nextStyle.underline = true;
+
+  if (tag === 'mark') {
+    const bgHex =
+      cssColorToHex(el.style?.backgroundColor) ||
+      cssColorToHex(el.getAttribute('data-color')) ||
+      'FEF08A';
+    nextStyle.highlightFill = bgHex;
+  }
 
   const font = extractCleanFontName(el.style?.fontFamily);
   if (font) nextStyle.font = font;

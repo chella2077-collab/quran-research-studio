@@ -237,8 +237,14 @@
 .ProseMirror mark {
   background-color: rgb(var(--accent-gold-soft));
   color: rgb(var(--fg-main));
-  padding: 0 0.2em;
-  border-radius: 3px;
+  padding: 0.04em 0.28em;
+  border-radius: 0.34em 0.14em 0.34em 0.16em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+[data-theme='night'] .ProseMirror mark[data-color] {
+  color: #181d26;
 }
 
 /* Tashjeer animated arrows */

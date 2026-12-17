@@ -107,7 +107,7 @@ export function ResearchSectionBox({
         heading: { levels: [1, 2, 3] },
       }),
       Underline,
-      Highlight,
+      Highlight.configure({ multicolor: true }),
       TextStyleMark,
       TextAlign.configure({
         types: ['heading', 'paragraph'],
