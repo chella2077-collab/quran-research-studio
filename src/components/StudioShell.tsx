@@ -545,9 +545,9 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-3 py-4 sm:px-6 sm:py-8">
         {/* Section 1: Quran Researcher & Tafsir Grid */}
-        <div className={activeTab === 'researcher' ? 'block space-y-6' : 'hidden'}>
+        <div className={activeTab === 'researcher' ? 'block min-w-0 space-y-6' : 'hidden'}>
           <QuranSearchPanel
             surahs={surahs}
             selectedAyah={selectedAyah}
@@ -572,7 +572,7 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
         </div>
 
         {/* Section 2: Hadith Researcher */}
-        <div className={activeTab === 'hadith' ? 'block' : 'hidden'}>
+        <div className={activeTab === 'hadith' ? 'block min-w-0' : 'hidden'}>
           <HadithSearchPanel
             onSendToEditor={handleSendHadithToEditor}
             user={user}
@@ -581,7 +581,7 @@ export function StudioShell({ surahs, initialAyah }: StudioShellProps) {
         </div>
 
         {/* Section 3: Smart Research Editor */}
-        <div className={activeTab === 'editor' ? 'block' : 'hidden'}>
+        <div className={activeTab === 'editor' ? 'block min-w-0' : 'hidden'}>
           <ResearchEditor
             pendingInsert={pendingInsert}
             onConsumePendingInsert={() => setPendingInsert(null)}

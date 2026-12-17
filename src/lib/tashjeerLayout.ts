@@ -33,6 +33,7 @@ export interface TashjeerData {
   arrowMode: TashjeerArrowMode;
   animatedFlow?: boolean;
   scale?: number;
+  boxWidth?: number;
   root: TashjeerTreeNode;
 }
 
@@ -225,6 +226,7 @@ export function createDefaultTashjeerData(): TashjeerData {
     arrowMode: 'static',
     animatedFlow: false,
     scale: 1,
+    boxWidth: 100,
     root: {
       id: 'root-1',
       label: 'المسألة الرئيسية',

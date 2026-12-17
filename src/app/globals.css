@@ -94,11 +94,13 @@
     background-color: rgb(var(--bg-base));
     color: rgb(var(--fg-main));
     scroll-behavior: smooth;
+    overflow-x: clip;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
     background-color: rgb(var(--bg-base));
+    overflow-x: clip;
     background-image:
       radial-gradient(
         circle at 18% 12%,
@@ -161,12 +163,18 @@
 /* TipTap editor RTL typography */
 .ProseMirror {
   outline: none;
-  min-height: 460px;
+  min-height: 420px;
   direction: rtl;
   text-align: right;
-  line-height: 2;
+  line-height: 2.05;
   color: inherit;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.section-editor .ProseMirror {
+  min-height: 120px;
 }
 
 .ProseMirror p.is-editor-empty:first-child::before {
